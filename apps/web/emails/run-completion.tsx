@@ -10,7 +10,7 @@ import {
   Preview,
   Section,
   Text,
-} from "@react-email/components";
+} from "./primitives";
 
 export type RunCompletionEmailProps = {
   runId: string;
