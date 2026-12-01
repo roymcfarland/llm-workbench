@@ -214,6 +214,7 @@ discoverable without auth:
 | `/agents.md`                                | Machine-readable agent surface          |
 | `/robots.txt`                               | Crawler policy                          |
 | `/sitemap.xml`                              | XML sitemap                             |
+| `/6388e83be90fc55430fc7d2d1641b94e.txt`     | IndexNow ownership key                  |
 | `/.well-known/security.txt`                 | RFC 9116 security contact               |
 | `/.well-known/mcp.json`                     | MCP server discovery                    |
 | `/api/openapi.json`                         | OpenAPI 3.1 description of the run API  |

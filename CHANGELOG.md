@@ -11,6 +11,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Added
 
+- IndexNow ownership key file `apps/web/public/6388e83be90fc55430fc7d2d1641b94e.txt`, served at the site root, so new or changed URLs can be submitted to Bing and the other IndexNow engines (Google does not take part). The key is public by design. (#319)
+
 - An independent `stale-pr-alert` job in `audit-autofix.yml` fails the run when the open autofix PR is older than 48 hours; unevaluable checks (gh failure, invalid JSON or PR dates) fail loudly instead of passing. (#287)
 
 - Tenant-boundary unit tests cover `requireTenant`, signed-out 401s with no store or model access on `api/runs`, `api/runs/[runId]`, and `api/llm`, the server action rejecting before validation, and runs-store queries filtering by `tenant_id`; the `/runs` page inline query remains untested. (#212)
@@ -679,7 +681,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
   before PR creation. Env vars are not re-parsed by the shell, which also
   closes the script-injection vector for generated titles.
 - Sitemap hygiene now submits only indexable HTML pages, lists blog tag pages
-  only when at least two posts share the tag, and omits `lastmod` when no
+  only above a minimum post count (now three; see #320), and omits `lastmod` when no
   content-derived date exists, reducing GSC "Crawled - currently not indexed"
   noise.
 - Blog-autopublish publish mode now authenticates its branch push and PR with

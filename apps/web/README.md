@@ -33,7 +33,7 @@ and the SQL migration, including the trade-offs below.
 | `/runs/demo` | **Public** read-only demo run (no sign-in). |
 | `/blog` | Blog index (Markdown sources under `content/blog/`). |
 | `/blog/[slug]` | Individual article (static paths from `.md` front matter). |
-| `/blog/tags/[tag]` | Articles filtered by tag. |
+| `/blog/tags/[tag]` | Articles filtered by tag. Topics with fewer than 3 posts render `noindex, follow` and are left out of the sitemap. |
 | `/docs/getting-started` | Integration quickstart (**public**). |
 | `/docs/architecture` | Package and reference-app architecture (**public**). |
 | `/docs/api` | Generated package API reference (**public**). |
@@ -66,6 +66,7 @@ These are intentional entry points for crawlers, assistants, and integrations:
 | `/.well-known/security.txt` | RFC 9116 security contact (GitHub private advisories). |
 | `/.well-known/mcp.json` | MCP server descriptor. |
 | `/feed.xml` | RSS 2.0 for blog posts. |
+| `/6388e83be90fc55430fc7d2d1641b94e.txt` | IndexNow ownership key (public by design). |
 
 ### Routing & security notes
 
