@@ -31,9 +31,11 @@ bytes helps. Both remaining levers trade visual quality for speed, so they need 
 product decision, not just an implementation.
 
 ### Search indexing
-Sitemap hygiene shipped; the sitemap has been resubmitted to Google Search
-Console and is awaiting a re-read. If `/blog` remains unindexed, the next step is
-`noindex` on single-post tag pages.
+Sitemap hygiene shipped and the sitemap has been resubmitted. Blog topic pages
+with fewer than three posts (`MIN_POSTS_FOR_INDEXED_TAG`) now render
+`noindex, follow` and are left out of the sitemap (#320), and the IndexNow key
+is published (#319). Next: watch the Search Console "Crawled - currently not
+indexed" count.
 
 ## Standing policy: dependency upgrades
 
