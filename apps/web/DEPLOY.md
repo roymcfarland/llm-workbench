@@ -290,6 +290,29 @@ because un-configuration is the supported opt-out, not an error.
 
 ---
 
+## Domain, DNS and uptime (hosted site)
+
+State of `llmworkbench.io` as verified on 2026-12-01:
+
+- **Uptime.** Better Stack (owner's account, free plan) checks
+  `https://www.llmworkbench.io/api/health` every 3 minutes and emails the
+  owner on failure.
+- **CAA.** The `llmworkbench.io` apex has CAA records allowing only
+  `0 issue "letsencrypt.org"` (Vercel's certificates) and `0 issue "pki.goog"`
+  (Google Trust Services, which Clerk uses for `clerk.llmworkbench.io` and
+  `accounts.llmworkbench.io`). Added 2026-12-01 in Squarespace DNS. If a future
+  service issues its own certificate for an `llmworkbench.io` name from another
+  certificate authority, add a CAA `issue` record for that CA first, or its
+  certificate will fail to issue or renew.
+- **Email DNS.** No MX at the apex (no inbound mail). Resend sends with DKIM at
+  `resend._domainkey` and SPF/MX at `send.llmworkbench.io`. DMARC is
+  `v=DMARC1; p=none;`.
+- **Search Console.** `clerk.llmworkbench.io` appears as "Page indexed without
+  content". This is expected: it is Clerk's API host (returns JSON) and needs
+  no action.
+
+---
+
 ## 7. Operational tips
 
 - **Body limits.** The single-run PUT handler checks the declared body size
