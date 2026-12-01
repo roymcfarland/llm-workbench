@@ -153,7 +153,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Changed
 
-- Blog topic pages (`/blog/tags/[tag]`) with fewer than three posts now render `noindex, follow` and are left out of the sitemap (previously two or more were listed). Google crawled these thin one- and two-card lists but declined to index them; their links to posts still count. The threshold is `MIN_POSTS_FOR_INDEXED_TAG` in `apps/web/lib/blog`. (#TBD)
+- Blog topic pages (`/blog/tags/[tag]`) with fewer than three posts now render `noindex, follow` and are left out of the sitemap (previously two or more were listed). Google crawled these thin one- and two-card lists but declined to index them; their links to posts still count. The threshold is `MIN_POSTS_FOR_INDEXED_TAG` in `apps/web/lib/blog`. (#320)
 
 - CI now runs the build and test matrix on Node 26 as well as 22 and 24. The
   coverage, Codecov and Playwright steps remain Node 24 only, and the contributor
