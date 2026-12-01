@@ -148,7 +148,7 @@ describe("notifyRunCompletion", () => {
     expect(sendMock).not.toHaveBeenCalled();
   });
 
-  it("sends with subject, idempotency key, and React body", async () => {
+  it("sends with subject, idempotency key, and HTML body", async () => {
     process.env.RESEND_API_KEY = "re_test_key";
     process.env.RESEND_FROM = "agent@example.com";
     sendMock.mockResolvedValueOnce({ data: { id: "email_123" }, error: null });
@@ -168,12 +168,48 @@ describe("notifyRunCompletion", () => {
       runId: RUN.id,
       status: RUN.status,
     }));
-    expect(payload.react).toBeDefined();
+    expect(payload.html).toEqual(expect.any(String));
+    expect(payload).not.toHaveProperty("react");
+    expect(payload).not.toHaveProperty("text");
     expect(opts.idempotencyKey).toBe(idempotencyKeyFor({
       runId: RUN.id,
       status: RUN.status,
     }));
   });
+
+  for (const [fixture, status] of [
+    ["Completed", "completed"],
+    ["Failed", "failed"],
+    ["Cancelled", "cancelled"],
+  ] as const) {
+    it(`sends the original ${fixture} HTML without relying on Resend's renderer`, async () => {
+      process.env.RESEND_API_KEY = "re_test_key";
+      process.env.RESEND_FROM = "agent@example.com";
+      sendMock.mockResolvedValueOnce({ data: { id: "email_123" }, error: null });
+
+      const result = await notifyRunCompletion({
+        run: { ...RUN, status },
+        recipientEmail: RECIPIENT,
+        siteOrigin: SITE_ORIGIN,
+      });
+
+      expect(result).toEqual({ ok: true, emailId: "email_123" });
+      expect(sendMock).toHaveBeenCalledTimes(1);
+      const [payload, opts] = sendMock.mock.calls[0]!;
+      await expect(payload.html).toMatchFileSnapshot(
+        `../../emails/__snapshots__/run-completion.${fixture}.html`,
+      );
+      expect(payload).toEqual({
+        from: "agent@example.com",
+        to: [RECIPIENT],
+        subject: subjectForStatus({ runId: RUN.id, status }),
+        html: payload.html,
+      });
+      expect(opts).toEqual({
+        idempotencyKey: idempotencyKeyFor({ runId: RUN.id, status }),
+      });
+    });
+  }
 
   it("classifies SDK { error } shape as send-failed without throwing", async () => {
     process.env.RESEND_API_KEY = "re_test_key";
