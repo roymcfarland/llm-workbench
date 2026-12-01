@@ -6,6 +6,8 @@ import {
   getPostBySlug,
   getPostsByTag,
   getRelatedPosts,
+  isIndexableTagCount,
+  MIN_POSTS_FOR_INDEXED_TAG,
   getPostSlugs,
   readingTimeIso,
   resolveTagDisplayName,
@@ -91,5 +93,10 @@ describe("blog index helpers", () => {
     expect(matched.length).toBe(head.count);
     expect(resolveTagDisplayName(head.slug)).toBe(head.tag);
     expect(resolveTagDisplayName("does-not-exist-xyz")).toBeNull();
+  });
+
+  it("indexes a tag page only at the minimum post count", () => {
+    expect(isIndexableTagCount(MIN_POSTS_FOR_INDEXED_TAG - 1)).toBe(false);
+    expect(isIndexableTagCount(MIN_POSTS_FOR_INDEXED_TAG)).toBe(true);
   });
 });

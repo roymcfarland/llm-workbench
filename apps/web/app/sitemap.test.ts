@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { getAllPostsForList, getAllTags } from "@/lib/blog";
+import {
+  getAllPostsForList,
+  getAllTags,
+  MIN_POSTS_FOR_INDEXED_TAG,
+} from "@/lib/blog";
 
 import sitemap from "./sitemap";
 
@@ -22,11 +26,12 @@ describe("sitemap", () => {
     }
   });
 
-  it("includes only tags with at least two posts", async () => {
+  it("includes only tags with enough posts for an indexable page", async () => {
+    expect(MIN_POSTS_FOR_INDEXED_TAG).toBe(3);
     const entries = await sitemap();
     const expectedTagSlugs = new Set(
       getAllTags()
-        .filter((tag) => tag.count >= 2)
+        .filter((tag) => tag.count >= MIN_POSTS_FOR_INDEXED_TAG)
         .map((tag) => tag.slug),
     );
     const sitemapTagSlugs = new Set(
