@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import {
   getAllTags,
   getPostsByTag,
+  isIndexableTagCount,
   resolveTagDisplayName,
   tagSlug,
 } from "@/lib/blog";
@@ -38,10 +39,13 @@ export async function generateMetadata({
   const title = `${display} · Topic`;
   const description = `Articles from the ${SITE_NAME} blog tagged ${display} — run bundles, gates, model-agnostic tracing, AI governance, and replayable agents.`;
 
+  const indexable = isIndexableTagCount(getPostsByTag(tag).length);
+
   return {
     title,
     description,
     alternates: { canonical: path },
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: `${display} — ${SITE_NAME} blog`,
       description,

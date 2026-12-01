@@ -191,6 +191,19 @@ export function getAllTags(): TagBucket[] {
 }
 
 /**
+ * Minimum posts a tag needs before its /blog/tags/[tag] page is indexable and
+ * listed in the sitemap. Smaller tag pages are a thin list of one or two
+ * cards that Google crawls but declines to index, so they render with
+ * `noindex, follow`: still browsable, and their links to posts still count.
+ */
+export const MIN_POSTS_FOR_INDEXED_TAG = 3;
+
+/** Whether a tag with this many posts gets an indexable topic page. */
+export function isIndexableTagCount(count: number): boolean {
+  return count >= MIN_POSTS_FOR_INDEXED_TAG;
+}
+
+/**
  * Posts whose front-matter tags map to the given slug, sorted newest first.
  */
 export function getPostsByTag(slug: string): BlogPostPreview[] {

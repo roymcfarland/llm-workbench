@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 
-import { getAllPostsForList, getAllTags, getPostsByTag } from "@/lib/blog";
+import {
+  getAllPostsForList,
+  getAllTags,
+  getPostsByTag,
+  isIndexableTagCount,
+} from "@/lib/blog";
 import { siteOrigin } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -56,9 +61,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  // Multi-post tag landing pages inherit the newest post date in the topic.
+  // Indexable tag landing pages inherit the newest post date in the topic.
   const tagEntries = getAllTags()
-    .filter((t) => t.count >= 2)
+    .filter((t) => isIndexableTagCount(t.count))
     .map((t): MetadataRoute.Sitemap[0] => {
       const tagged = getPostsByTag(t.slug);
       const newest = tagged.reduce((max, p) => {
