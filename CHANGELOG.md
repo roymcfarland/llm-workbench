@@ -11,7 +11,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Added
 
-- `apps/web/DEPLOY.md` gains a "Domain, DNS and uptime" section recording the hosted site's Better Stack health check, the apex CAA records (`letsencrypt.org` and `pki.goog` only, and what to do before adding another certificate authority), the email DNS records, and why `clerk.llmworkbench.io` shows as "Page indexed without content" in Search Console. Docs only.
+- `apps/web/DEPLOY.md` gains a "Domain, DNS and uptime" section recording the hosted site's Better Stack health check, the apex CAA records (`letsencrypt.org` and `pki.goog` only, and what to do before adding another certificate authority), the email DNS records, and why `clerk.llmworkbench.io` shows as "Page indexed without content" in Search Console. Docs only. (#323)
 
 - IndexNow ownership key file `apps/web/public/6388e83be90fc55430fc7d2d1641b94e.txt`, served at the site root, so new or changed URLs can be submitted to Bing and the other IndexNow engines (Google does not take part). The key is public by design. (#319)
 
