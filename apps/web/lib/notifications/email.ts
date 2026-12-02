@@ -1,5 +1,6 @@
 import "server-only";
 
+import { render } from "@react-email/render";
 import { Resend } from "resend";
 
 import {
@@ -142,12 +143,13 @@ export async function notifyRunCompletion(
 
   try {
     const client = getResend(apiKey);
+    const html = await render(RunCompletionEmail(templateProps));
     const { data, error } = await client.emails.send(
       {
         from,
         to: [args.recipientEmail],
         subject,
-        react: RunCompletionEmail(templateProps),
+        html,
       },
       { idempotencyKey },
     );
