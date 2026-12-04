@@ -26,7 +26,8 @@
   // Run `npm audit` for current findings.
   //
   // Current moderate advisory note (informational)
-  //   GHSA-g3hv-75wg-m249 remains in the dev-only TypeDoc chain. TypeDoc
+  //   GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (minimatch.escape(), fixed
+  //   only in 11.0.8) remain in the dev-only TypeDoc chain. TypeDoc
   //   0.28.20 requires minimatch ^10.2.5 and calls Minimatch.matchOne. A
   //   global minimatch 11 override breaks docs:api because v11 makes that
   //   method private. The full audit reports minimatch, typedoc, and
