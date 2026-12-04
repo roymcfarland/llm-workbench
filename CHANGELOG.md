@@ -768,6 +768,13 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Security
 
+- **Noted a second dev-only `minimatch` advisory (2026-12-03).** The informational
+  TypeDoc note in `audit-ci.jsonc` now also names `GHSA-c859-jr93-m5j4`
+  (moderate; `minimatch.escape()`; affects 7.4.0 to 11.0.7, fixed only in 11.0.8).
+  It sits in the same chain as `GHSA-g3hv-75wg-m249`: TypeDoc 0.28.20 requires
+  `minimatch ^10.2.5`, and minimatch 11 breaks `docs:api`. The Dependabot alert
+  was dismissed as tolerable risk. The gate and the allowlist are unchanged.
+
 - **Accepted one dev-only `picomatch` advisory (2026-11-18).** Allowlisted
   `GHSA-fc5q-39xc-vjpf`, a high-severity ReDoS advisory affecting development
   tooling. `npm audit --omit=dev` reports zero vulnerabilities and
