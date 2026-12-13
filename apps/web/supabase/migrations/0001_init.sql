@@ -62,5 +62,7 @@ alter table public.runs enable row level security;
 drop policy if exists "tenant_isolation" on public.runs;
 create policy "tenant_isolation" on public.runs
   for all
-  using (tenant_id = current_setting('request.jwt.claim.tenant_id', true))
-  with check (tenant_id = current_setting('request.jwt.claim.tenant_id', true));
+  -- (select ...) makes Postgres read the setting once per query, not once
+  -- per row (Supabase advisor lint 0003, auth_rls_initplan).
+  using (tenant_id = (select current_setting('request.jwt.claim.tenant_id', true)))
+  with check (tenant_id = (select current_setting('request.jwt.claim.tenant_id', true)));
