@@ -75,10 +75,8 @@ are automation, not PR gates.
   critical** advisories across the full dependency graph exit 1. If the npm
   advisory registry is unreachable, it makes two attempts 30 seconds apart,
   then emits `Audit gate not evaluated` and **passes (exit 0) without evaluating
-  advisories**. Unrecognised failures exit 1. The allowlist has two entries dated
-  2026-12-24 for GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr in `domutils`,
-  a production dependency whose vulnerable functions this repo never calls.
-  Each accepted exception must carry a dated reason and a runnable REVISIT
+  advisories**. Unrecognised failures exit 1. The allowlist is empty.
+  Any future accepted exception must carry a dated reason and a runnable REVISIT
   check. The file's header documents the accept/decline policy.
 - **Automatic advisory remediation** — `audit-autofix.yml` checks daily (or on
   manual dispatch). An advisory finding triggers `npm audit fix`; verification

@@ -772,6 +772,10 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Security
 
+- **Removed the email renderer dependency and its two high-severity advisories.**
+  A local renderer preserves byte-identical run-completion HTML, removes the
+  vulnerable transitive chain, and empties the audit allowlist. (#338)
+
 - **Accepted two unreachable `domutils` advisories (2026-12-24) and retired the withdrawn `picomatch` entry.**
   Allowlisted `GHSA-42h4-gpjh-8xhf` (`removeSubsets()` CPU use) and
   `GHSA-67qx-9g9r-35qr` (`getFeed()` memory growth) in the production
