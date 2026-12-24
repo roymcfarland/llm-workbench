@@ -101,11 +101,12 @@ Not scheduled, but recorded so the reasoning is not lost:
   The import, jsx-a11y and react plugin chains in `eslint-config-next`
   resolve `minimatch@3.1.5`. The parser and React-version settings in
   `apps/web/eslint.config.mjs` work around missing ESLint 10 support; revisit when the plugins update.
-- **`picomatch` audit allowlist entry (GHSA-fc5q-39xc-vjpf).** The only
-  allowlisted advisory (high, `picomatch <= 4.0.7`, dev-only, no patched release).
-  Revisit when `npm view picomatch versions --json | tail -3` shows a version
-  above 4.0.7. Remove the entry from `audit-ci.jsonc`, run
-  `npm update picomatch --package-lock-only`, then `npm run audit:check`.
-  Check that the 2.3.2 copy under micromatch also moves to a patched release or
-  is removed by its parent.
+- **`domutils` audit allowlist entries (GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr).**
+  Accepted 2026-12-24 as class 3 UNREACHABLE in the production email-rendering
+  chain. REVISIT: run `npm view @react-email/render@latest dependencies.html-to-text`,
+  `npm view html-to-text@latest dependencies.htmlparser2` and `npm ls domutils`.
+  Remove both entries from `audit-ci.jsonc` once a compatible chain resolves
+  `domutils` to 4.1.0 or later, then run `node scripts/audit-gate.mjs --mode=gate`.
+  Any use of `plainText`, `toPlainText`, `parseFeed` or `getFeed`, or parsing
+  untrusted HTML or feeds through this chain, voids the exception.
 - Larger file-size splits.

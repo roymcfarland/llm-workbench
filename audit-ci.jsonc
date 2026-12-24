@@ -21,8 +21,8 @@
   // and trains force-merging -- a worse security posture than green CI that fails
   // only on what is actually severe and actionable. High/critical advisories are
   // rare, warrant breaking the build, and are usually fixable.
-  // Current-tree snapshot (2026-11-18): one dated allowlist entry for the
-  // unfixable dev-only picomatch advisory.
+  // Current-tree snapshot (2026-12-24): two dated domutils advisory entries
+  // for unreachable functions in the production email-rendering chain.
   // Run `npm audit` for current findings.
   //
   // Current moderate advisory note (informational)
@@ -58,27 +58,37 @@
   // @changesets/cli -> @changesets/config -> micromatch and
   // eslint-config-next -> @next/eslint-plugin-next -> fast-glob -> micromatch.
   //
-  // Accepted 2026-11-18: GHSA-fc5q-39xc-vjpf (high) — ReDoS through
-  // single-branch repeated extglobs in picomatch <=4.0.7.
-  // Class 3 UNREACHABLE in production / dev-only. Dependency paths:
-  //   @changesets/cli -> @changesets/config -> micromatch -> picomatch
-  //   eslint-config-next -> @next/eslint-plugin-next -> fast-glob -> micromatch -> picomatch
-  //   eslint-config-next -> eslint-import-resolver-typescript -> tinyglobby -> picomatch
-  //   typescript-eslint -> @typescript-eslint/typescript-estree -> tinyglobby -> picomatch
-  //   @vitest/coverage-v8 -> vitest -> tinyglobby -> picomatch
-  //   vite and vitest -> picomatch directly, and tinyglobby -> fdir -> picomatch
-  // Evidence: `npm audit --omit=dev` is clean and `npm ls picomatch --omit=dev`
-  // returns an empty tree. None of the five published packages (runtime, ui,
-  // adapters-react, ai-sdk, mcp) declares picomatch or micromatch.
-  // Reachability grep for picomatch or micromatch found zero matches in
-  // packages/*/src, apps/*/src, apps/*/app and examples.
-  // The ReDoS requires an attacker-controlled extglob pattern, and these tools
-  // take their patterns from maintainer-authored configs.
-  // No patched release exists; `npm view picomatch version` reports 4.0.7 latest.
-  // REVISIT: npm view picomatch versions --json | tail -3
-  // Remove this entry once a version greater than 4.0.7 exists, then run
-  // `npm update picomatch --package-lock-only` and `npm run audit:check`.
-  // The 2.3.2 copy under micromatch must also move to a patched release or
-  // be removed by its parent.
-  "allowlist": ["GHSA-fc5q-39xc-vjpf"]
+  // RESOLVED -- picomatch GHSA-fc5q-39xc-vjpf was withdrawn upstream on
+  // 2026-11-18; the allowlist entry was removed on 2026-12-24.
+  //
+  // Accepted 2026-12-24: two high-severity domutils advisories:
+  //   GHSA-42h4-gpjh-8xhf: excessive CPU use in removeSubsets(), affects
+  //     >=1.3.0 <=4.0.2; fixed in 4.1.0, with no fix for domutils 3.x.
+  //   GHSA-67qx-9g9r-35qr: memory growth in getFeed() from nested feed
+  //     items, affects >=2.8.0 <=4.0.2; fixed in 4.1.0.
+  // Production dependency path:
+  //   @llm-workbench/web -> @react-email/render@2.3.1 -> html-to-text@10.0.1
+  //   -> htmlparser2@10.1.0 -> domutils@3.2.2.
+  // Class 3 UNREACHABLE: only htmlparser2 references domutils in the installed
+  // tree; it calls getFeed() inside parseFeed() and re-exports DomUtils.
+  // html-to-text, selderee and @selderee/plugin-htmlparser2 have no references
+  // to removeSubsets, getFeed, parseFeed or DomUtils. @react-email/render
+  // calls html-to-text only through toPlainText() or the plainText option.
+  // The sole production caller, apps/web/lib/notifications/email.ts, calls
+  // render(RunCompletionEmail(...)) with a first-party template and no options.
+  // `git grep -nE 'plainText|toPlainText|removeSubsets|getFeed|parseFeed' --
+  // apps packages examples scripts ':!*.md'` returns no matches (join lines).
+  // No compatible patched chain: latest @react-email/render 2.3.2 requires
+  // html-to-text ^10.0.1; latest html-to-text 10.0.1 requires htmlparser2
+  // ^10.1.0; htmlparser2 10.1.0 requires domutils ^3.2.2. An override to 4.x
+  // forces a major outside its parent's supported range: class 2 NOT WORTH
+  // THE FIX under the policy above, given the unreachable vulnerable paths.
+  // REVISIT (run each command):
+  //   npm view @react-email/render@latest dependencies.html-to-text
+  //   npm view html-to-text@latest dependencies.htmlparser2
+  //   npm ls domutils
+  // Remove both entries once a compatible chain resolves domutils to >=4.1.0.
+  // Any use of plainText, toPlainText, parseFeed or getFeed, or parsing
+  // untrusted HTML or feeds through this chain, voids this exception.
+  "allowlist": ["GHSA-42h4-gpjh-8xhf", "GHSA-67qx-9g9r-35qr"]
 }
