@@ -157,6 +157,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Changed
 
+- Split `/docs/api` into a symbol index and eight section pages, retaining existing symbol anchors and keeping generated reference pages below crawler size limits. (#340)
+
 - Replaced deprecated `@react-email/components` with local run-completion email
   primitives and retained its MIT notice. Run-completion emails are rendered
   in-app with the web renderer and sent to Resend as HTML, preserving the
