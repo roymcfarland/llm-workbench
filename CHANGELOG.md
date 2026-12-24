@@ -157,7 +157,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Changed
 
-- Replace the home hero’s live diagram with a server-rendered workflow example and show its headline and intro immediately, reducing script transfer while preserving the 3D stars and rings. (#PR_NUMBER)
+- Replace the home hero’s live diagram with a server-rendered workflow example and show its headline and intro immediately, reducing script transfer while preserving the 3D stars and rings. (#341)
 
 - Split `/docs/api` into a symbol index and eight section pages, retaining existing symbol anchors and keeping generated reference pages below crawler size limits. (#340)
 
