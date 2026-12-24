@@ -352,3 +352,18 @@
     }
   }
 }
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-step { animation: hero-step 9s var(--d, 0s) infinite; }
+    .hero-trace { animation: hero-trace 9s var(--d, 0s) infinite; }
+  }
+  @keyframes hero-step {
+    0%, 26% { border-color: oklch(0.79 0.13 212); background-color: color-mix(in oklab, oklch(0.79 0.13 212) 14%, var(--color-card)); }
+    34%, 100% { border-color: var(--color-border); background-color: var(--color-card); }
+  }
+  @keyframes hero-trace {
+    0%, 6% { background-color: color-mix(in oklab, oklch(0.79 0.13 212) 16%, transparent); }
+    14%, 100% { background-color: transparent; }
+  }
+}

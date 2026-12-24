@@ -206,3 +206,99 @@ test.describe("Public smoke (no sign-in)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 });
+
+test.describe("Home hero", () => {
+  test.beforeEach(async ({ context, page }) => {
+    await context.addCookies([
+      {
+        name: "__clerk_db_jwt",
+        value: "e2e-dev-browser",
+        domain: "localhost",
+        path: "/",
+        sameSite: "Lax",
+      },
+    ]);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  });
+
+  test("headline and intro are visible without an entry animation", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    for (const text of [page.locator("#hero-heading"), page.locator("#hero-heading + p")]) {
+      await expect(text).toHaveCSS("animation-name", "none");
+      await expect(text).toHaveCSS("opacity", "1");
+    }
+  });
+
+  for (const width of [1440, 1211, 1024, 768, 390]) {
+    test(`all workflow steps and trace rows fit at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto("/");
+      const figure = page.locator("figure").filter({ has: page.locator(".hero-step") });
+      await expect(figure).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(figure.locator(".hero-step > span:first-child")).toHaveText([
+        "setCircuits", "power", "launch",
+      ]);
+      const measurements = await figure.evaluate((element) => {
+        const outer = element.getBoundingClientRect();
+        const inside = (node: Element) => {
+          const box = node.getBoundingClientRect();
+          return box.left >= outer.left && box.right <= outer.right &&
+            box.top >= outer.top && box.bottom <= outer.bottom &&
+            node.scrollWidth <= node.clientWidth + 1;
+        };
+        return {
+          stepsFit: [...element.querySelectorAll(".hero-step")].every(inside),
+          traceFits: [...element.querySelectorAll(".hero-trace, .hero-trace > span")].every(inside),
+          traceRows: element.querySelectorAll(".hero-trace").length,
+          wordsIntact: [...element.querySelectorAll(".hero-trace > span")].every((span) => {
+            const text = span.firstChild;
+            if (!text) return true;
+            return [...(text.textContent ?? "").matchAll(/\S+/g)].every((word) => {
+              const range = document.createRange();
+              range.setStart(text, word.index);
+              range.setEnd(text, word.index + word[0].length);
+              return range.getClientRects().length === 1;
+            });
+          }),
+          pageWidth: document.documentElement.scrollWidth,
+          viewportWidth: window.innerWidth,
+        };
+      });
+      expect(measurements.stepsFit).toBe(true);
+      expect(measurements.traceFits).toBe(true);
+      expect(measurements.wordsIntact).toBe(true);
+      expect(measurements.traceRows).toBe(14);
+      expect(measurements.pageWidth).toBeLessThanOrEqual(measurements.viewportWidth);
+    });
+  }
+
+  test("home loads no React Flow script", async ({ page }) => {
+    const scripts: Promise<{ url: string; body: string }>[] = [];
+    page.on("response", (response) => {
+      if (response.request().resourceType() === "script" && response.ok()) {
+        scripts.push(response.text().then((body) => ({ url: response.url(), body })));
+      }
+    });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const loaded = await Promise.all(scripts);
+    expect(loaded.length).toBeGreaterThan(0);
+    for (const script of loaded) {
+      expect(script.body, script.url).not.toContain("react-flow__");
+    }
+  });
+
+  test("reduced motion disables workflow highlights", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const steps = page.locator(".hero-step");
+    await expect(steps).toHaveCount(3);
+    for (const step of await steps.all()) {
+      await expect(step).toHaveCSS("animation-name", "none");
+    }
+    for (const row of await page.locator(".hero-trace").all()) {
+      await expect(row).toHaveCSS("animation-name", "none");
+    }
+  });
+});
