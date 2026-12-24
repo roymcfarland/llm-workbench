@@ -251,13 +251,24 @@ test.describe("Home hero", () => {
           stepsFit: [...element.querySelectorAll(".hero-step")].every(inside),
           traceFits: [...element.querySelectorAll(".hero-trace, .hero-trace > span")].every(inside),
           traceRows: element.querySelectorAll(".hero-trace").length,
+          wordsIntact: [...element.querySelectorAll(".hero-trace > span")].every((span) => {
+            const text = span.firstChild;
+            if (!text) return true;
+            return [...(text.textContent ?? "").matchAll(/\S+/g)].every((word) => {
+              const range = document.createRange();
+              range.setStart(text, word.index);
+              range.setEnd(text, word.index + word[0].length);
+              return range.getClientRects().length === 1;
+            });
+          }),
           pageWidth: document.documentElement.scrollWidth,
           viewportWidth: window.innerWidth,
         };
       });
       expect(measurements.stepsFit).toBe(true);
       expect(measurements.traceFits).toBe(true);
-      expect(measurements.traceRows).toBe(13);
+      expect(measurements.wordsIntact).toBe(true);
+      expect(measurements.traceRows).toBe(14);
       expect(measurements.pageWidth).toBeLessThanOrEqual(measurements.viewportWidth);
     });
   }

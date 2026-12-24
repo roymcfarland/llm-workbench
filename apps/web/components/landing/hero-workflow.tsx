@@ -12,11 +12,12 @@ const TRACE = [
   ["step_completed · setCircuits", "ok"],
   ["gate_resolved · power", "approved"],
   ["step_started · power", ""],
-  ["model_io · power", "300ms · $0.0072"],
+  ["model_io · claude-sonnet-4-5", "300ms · 270 tok · $0.0072"],
   ["artifact_written · powerPlan", "v1"],
   ["step_completed · power", "ok"],
   ["step_started · launch", ""],
   ["artifact_written · flightCard", "v1"],
+  ["gate_requested · launch", "PAUSE_AFTER"],
   ["step_completed · launch", "ok"],
   ["gate_resolved · launch", "approved"],
   ["run_status_changed", "completed"],
@@ -45,8 +46,8 @@ export function HeroWorkflow() {
         <p className="mb-1 flex justify-between uppercase tracking-wider text-[var(--color-muted-foreground)]"><span>trace</span><span className="rounded bg-emerald-500/15 px-1 text-emerald-700 dark:text-emerald-300">example</span></p>
         <ol className="flex flex-1 list-none flex-col justify-end">
           {TRACE.map(([label, meta], i) => (
-            <li key={label} className="hero-trace flex justify-between gap-2 border-b border-dashed border-[var(--color-border)] py-1.5 last:border-b-0" style={delay(i * 0.6)}>
-              <span className="min-w-0 break-words">{label}</span><span className="shrink-0 text-[var(--color-muted-foreground)]">{meta}</span>
+            <li key={label} className="hero-trace flex flex-wrap justify-between gap-x-2 gap-y-1 border-b border-dashed border-[var(--color-border)] py-1.5 last:border-b-0" style={delay(i * 0.6)}>
+              <span className="min-w-0 hyphens-none">{label}</span><span className="ml-auto min-w-0 text-right text-[var(--color-muted-foreground)]">{meta}</span>
             </li>
           ))}
         </ol>

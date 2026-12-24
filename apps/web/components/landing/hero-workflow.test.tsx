@@ -14,4 +14,27 @@ describe("HeroWorkflow", () => {
     expect(html).toContain(">example</span>");
     expect(html).not.toContain(">live</span>");
   });
+
+  it("renders the complete engine trace as ordered label and value pairs", () => {
+    const html = renderToStaticMarkup(<HeroWorkflow />);
+    const rows = [...html.matchAll(/class="hero-trace[^>]*><span[^>]*>([^<]*)<\/span><span[^>]*>([^<]*)<\/span><\/li>/g)].map(
+      ([, label, value]) => [label, value],
+    );
+    expect(rows).toEqual([
+      ["step_started · setCircuits", ""],
+      ["artifact_written · timeCircuits", "v1"],
+      ["step_completed · setCircuits", "ok"],
+      ["gate_resolved · power", "approved"],
+      ["step_started · power", ""],
+      ["model_io · claude-sonnet-4-5", "300ms · 270 tok · $0.0072"],
+      ["artifact_written · powerPlan", "v1"],
+      ["step_completed · power", "ok"],
+      ["step_started · launch", ""],
+      ["artifact_written · flightCard", "v1"],
+      ["gate_requested · launch", "PAUSE_AFTER"],
+      ["step_completed · launch", "ok"],
+      ["gate_resolved · launch", "approved"],
+      ["run_status_changed", "completed"],
+    ]);
+  });
 });
