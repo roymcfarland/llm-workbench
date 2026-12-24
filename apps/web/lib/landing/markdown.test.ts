@@ -233,3 +233,109 @@ describe("generated HTML escaping", () => {
     expect(html).toContain(">a\\b [x] \\</a>");
   });
 });
+
+describe("compact markdown", () => {
+  const fixture = [
+    "# Heading `code` & <text>",
+    "## Heading **bold**",
+    "### Heading *italic*",
+    "#### Heading _italic_",
+    "",
+    "Paragraph with `code`, **bold**, *italic*, _emphasis_, and \\<T\\>.",
+    '[a\\\\b \\[x\\] `code` **bold**](https://a.example?q=1&x=2)',
+    "[relative](/docs/api) [unsafe](javascript:alert)",
+    "",
+    "- first `code`",
+    "- second [link](/docs)",
+    "",
+    "> Quote with *emphasis*",
+    "> and `code`.",
+    "",
+    "```ts",
+    'const value = "<unsafe>&";',
+    "```",
+    "",
+    "```",
+    "plain <code>",
+    "```",
+    "",
+    "| Left | Center | Right |",
+    "| :--- | :---: | ---: |",
+    "| `code` | **bold** | [link](/docs) |",
+  ].join("\n");
+
+  it("preserves every supported element's text, hrefs, and headings", () => {
+    const standard = renderMarkdownWithHeadings(fixture);
+    const compact = renderMarkdownWithHeadings(fixture, { compact: true });
+    const withoutAnchors = standard.html.replace(/<span[^>]*>#<\/span>/g, "");
+    const text = (html: string) => html.replace(/<[^>]*>/g, "");
+    expect(text(compact.html)).toBe(text(withoutAnchors));
+    expect(compact.headings).toEqual(standard.headings);
+    // Removing only presentation also preserves all structural markup/escaping.
+    expect(compact.html).toBe(
+      withoutAnchors
+        .replace(/ class="[^"]*"/g, (attribute) => {
+          const retained = attribute.match(
+            /(?:language-[^" ]+|text-(?:left|center|right))/,
+          )?.[0];
+          return retained ? ` class="${retained}"` : "";
+        })
+        .replace(/ aria-label="[^"]*"/g, ""),
+    );
+    expect(compact.html).not.toContain("aria-label");
+    expect(compact.html).not.toContain("<span");
+  });
+
+  it("emits only fenced-code language and table-alignment classes", () => {
+    const { html } = renderMarkdownWithHeadings(fixture, { compact: true });
+    const classes = [...html.matchAll(/<([a-z0-9]+)[^>]* class="([^"]*)"/g)];
+    expect(classes).toHaveLength(8);
+    for (const [, tag, value] of classes) {
+      if (tag === "code") expect(value).toMatch(/^language-(ts|plain)$/);
+      else {
+        expect(["th", "td"]).toContain(tag);
+        expect(value).toMatch(/^text-(left|center|right)$/);
+      }
+    }
+  });
+
+  it.each([
+    ['```x" onmouseover="alert(1)', 'class="language-x&quot; onmouseover=&quot;alert(1)"'],
+    ['## Title" onfocus="alert(1)', 'Title&quot; onfocus=&quot;alert(1)</a>'],
+    ['[x](https://a.example" onmouseover="alert(1))', 'href="https://a.example&quot; onmouseover=&quot;alert(1"'],
+  ])("keeps compact breakout input escaped: %s", (input, escaped) => {
+    const { html } = renderMarkdownWithHeadings(input, { compact: true });
+    expect(html).toContain(escaped);
+    for (const tag of html.match(/<[^>]+>/g) ?? []) {
+      expect(tag.replace(/"[^"]*"|'[^']*'/g, '""')).not.toMatch(/\son\w+\s*=/i);
+    }
+  });
+
+  it("preserves prefixed and duplicate heading ids", () => {
+    const source = [
+      "## Parameters", "## Parameters", "## Parameters-2", "## Parameters",
+    ].join("\n");
+    const options = { idPrefix: "runtime" };
+    const standard = renderMarkdownWithHeadings(source, options);
+    const compact = renderMarkdownWithHeadings(source, {
+      ...options,
+      compact: true,
+    });
+    expect(compact.headings).toEqual(standard.headings);
+    expect(compact.headings.map(({ id }) => id)).toEqual([
+      "runtime-parameters",
+      "runtime-parameters-2",
+      "runtime-parameters-2-2",
+      "runtime-parameters-3",
+    ]);
+    for (const { id } of compact.headings) {
+      expect(compact.html).toContain(`id="${id}"><a href="#${id}">`);
+    }
+  });
+
+  it("keeps compact false byte-identical to the default", () => {
+    expect(renderMarkdownWithHeadings(fixture, { compact: false })).toEqual(
+      renderMarkdownWithHeadings(fixture),
+    );
+  });
+});

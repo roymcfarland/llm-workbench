@@ -13,6 +13,18 @@ test.describe("Public smoke (no sign-in)", () => {
     }
   });
 
+  test("GET /docs/api stays below the crawler HTML size limit", async ({ request }) => {
+    const res = await request.get("/docs/api");
+    expect(res.status()).toBe(200);
+    const html = await res.text();
+    expect(html).not.toContain("not yet generated");
+    expect(html).toContain('id="runtime"');
+    expect(html).toContain('id="mcp"');
+    // Googlebot reads the first 2 MB; if this trips, split the page by package
+    // instead of raising the number.
+    expect(Buffer.byteLength(html, "utf8")).toBeLessThan(1_900_000);
+  });
+
   test("GET /api/health", async ({ request }) => {
     const res = await request.get("/api/health");
     expect(res.ok()).toBeTruthy();
