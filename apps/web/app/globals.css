@@ -102,6 +102,79 @@
   }
 }
 
+/* Compact markdown is opt-in on the generated API reference's inner wrappers. */
+@layer components {
+  .api-reference {
+    :is(h1, h2, h3, h4) {
+      @apply scroll-mt-20 font-semibold tracking-tight;
+    }
+    :is(h1, h2, h3) {
+      @apply font-serif;
+    }
+    h1 {
+      @apply mt-0 mb-6 text-3xl;
+    }
+    h2 {
+      @apply mt-10 mb-4 text-2xl;
+    }
+    h3 {
+      @apply mt-6 mb-2 text-lg;
+    }
+    h4 {
+      /* The default class cascade resolves to the shared tracking-tight above. */
+      @apply mt-5 mb-2 font-mono text-base uppercase text-[var(--color-muted-foreground)];
+    }
+    :is(h1, h2, h3, h4) > a {
+      @apply no-underline;
+      &::before {
+        content: "#" / "";
+        @apply mr-2 select-none border-[var(--color-border)] text-[var(--color-muted-foreground)] opacity-0 transition-opacity;
+      }
+    }
+    @media (hover: hover) {
+      :is(h1, h2, h3, h4):hover > a::before {
+        @apply opacity-60;
+      }
+    }
+    p {
+      @apply my-3 text-sm leading-relaxed text-zinc-100/90;
+    }
+    ul {
+      @apply my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-100/90;
+    }
+    blockquote {
+      @apply my-5 rounded-r-lg border-l-2 border-cyan-400/50 bg-[var(--color-card)]/40 px-4 py-3 text-sm italic leading-relaxed text-[var(--color-muted-foreground)];
+    }
+    pre {
+      @apply my-4 overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-card)]/60 p-4 font-mono text-xs leading-relaxed;
+    }
+    code:not(pre > code) {
+      @apply rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-[0.85em];
+    }
+    a:not(:is(h1, h2, h3, h4) > a) {
+      @apply underline-offset-4 hover:underline text-cyan-300;
+    }
+    > div {
+      @apply my-5 overflow-x-auto rounded-lg border border-[var(--color-border)]/70;
+    }
+    table {
+      @apply w-full border-collapse text-sm leading-relaxed text-zinc-100/90;
+    }
+    thead {
+      @apply bg-[var(--color-card)]/40;
+    }
+    tbody > tr {
+      @apply transition-colors hover:bg-[var(--color-card)]/30;
+    }
+    th {
+      @apply border-b border-[var(--color-border)] px-3 py-2 font-semibold;
+    }
+    td {
+      @apply border-b border-[var(--color-border)]/60 px-3 py-2 align-top;
+    }
+  }
+}
+
 @layer utilities {
   .font-serif {
     font-family: var(--font-serif);

@@ -519,6 +519,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Fixed
 
+- Shrink `/docs/api` below Googlebot's 2 MB HTML limit with opt-in compact markdown and scoped styles, preserving its content, heading ids, and URLs. (#336)
+
 - The `tenant_isolation` policy on `public.runs` wraps `current_setting('request.jwt.claim.tenant_id', true)` in `(select ...)` in both `using` and `with check`, so Postgres reads the claim once per query instead of once per row (Supabase advisor lint 0003). Rows visible to each tenant are unchanged; the hosted policy updates when `0001_init.sql` is re-run. (#330)
 
 - The AI SDK 7 type test (`packages/ai-sdk/tsconfig.types.json`) no longer inherits declaration output from the root config. It emits nothing, and with `declaration` on, `ai` 7.0.179 made it fail with TS2883 because the inferred result types reference `ResponseMessage`, which that release keeps in an internal chunk and does not export. The published `@llm-workbench/ai-sdk` types are unaffected; this unblocks the grouped Dependabot update (#314).

@@ -16,7 +16,11 @@ function escape(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function inline(s: string): string {
+function presentationClass(compact: boolean, value: string): string {
+  return compact ? "" : ` class="${value}"`;
+}
+
+function inline(s: string, compact: boolean): string {
   // inline code first so its contents are not further transformed
   const codeMarker: string[] = [];
   let withCode = s.replace(/`([^`]+)`/g, (_m, inner) => {
@@ -53,12 +57,12 @@ function inline(s: string): string {
       // A code span, bold or italic inside the URL would put markup in the href; leave it unlinked.
       if (href.includes("\u0000CODE") || href.includes("<")) return _m;
       const safe = /^(https?:\/\/|\/)/.test(href) ? href : "#";
-      return `<a href="${safe}" class="underline-offset-4 hover:underline text-cyan-300">${label}</a>`;
+      return `<a href="${safe}"${presentationClass(compact, "underline-offset-4 hover:underline text-cyan-300")}>${label}</a>`;
     },
   );
   // restore inline code
   withCode = withCode.replace(/\u0000CODE(\d+)\u0000/g, (_m, idx) => {
-    return `<code class="rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-[0.85em]">${codeMarker[Number(idx)]}</code>`;
+    return `<code${presentationClass(compact, "rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-[0.85em]")}>${codeMarker[Number(idx)]}</code>`;
   });
   // restore unescaped punctuation, HTML-escaping it same as any other text
   withCode = withCode.replace(/\u0000ESC(\d+)\u0000/g, (_m, idx) => {
@@ -139,15 +143,20 @@ export type RenderedHeading = {
  * `runtime-parameters`) — needed when multiple independently-generated
  * markdown documents are concatenated onto one page and would otherwise
  * produce duplicate ids.
+ * `compact` omits presentational classes and heading anchor decoration; callers
+ * must supply the scoped `.api-reference` styles. Language and table alignment
+ * classes, content, escaping, and heading ids are preserved. The default output
+ * is unchanged when compact is omitted or false.
  */
 export function renderMarkdownWithHeadings(
   src: string,
-  options?: { idPrefix?: string },
+  options?: { idPrefix?: string; compact?: boolean },
 ): {
   html: string;
   headings: RenderedHeading[];
 } {
   const idPrefix = options?.idPrefix;
+  const compact = options?.compact ?? false;
   const lines = src.split("\n");
   const out: string[] = [];
   const headings: RenderedHeading[] = [];
@@ -167,7 +176,7 @@ export function renderMarkdownWithHeadings(
       i += 1;
       const cls = lang ? `language-${escape(lang)}` : "language-plain";
       out.push(
-        `<pre class="my-4 overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-card)]/60 p-4 font-mono text-xs leading-relaxed"><code class="${cls}">${escape(buf.join("\n"))}</code></pre>`,
+        `<pre${presentationClass(compact, "my-4 overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-card)]/60 p-4 font-mono text-xs leading-relaxed")}><code class="${cls}">${escape(buf.join("\n"))}</code></pre>`,
       );
       continue;
     }
@@ -176,7 +185,7 @@ export function renderMarkdownWithHeadings(
     if (h) {
       const level = h[1]!.length as 1 | 2 | 3 | 4;
       const rawText = h[2]!;
-      const text = inline(rawText);
+      const text = inline(rawText, compact);
       const plain = rawText.replace(/[`*_~]/g, "").trim();
       const slug = slugifyHeading(plain);
       const id = uniquifyId(idPrefix ? `${idPrefix}-${slug}` : slug, usedIds);
@@ -197,7 +206,9 @@ export function renderMarkdownWithHeadings(
               : "mt-5 mb-2 font-mono";
       const fontFamily = level === 4 ? "" : "font-serif";
       out.push(
-        `<h${level} id="${id}" class="group/heading scroll-mt-20 ${fontFamily} font-semibold tracking-tight ${sizes} ${margin}"><a href="#${id}" class="no-underline" aria-label="Anchor link to: ${escape(plain)}"><span class="mr-2 select-none text-[var(--color-muted-foreground)] opacity-0 transition-opacity group-hover/heading:opacity-60">#</span>${text}</a></h${level}>`,
+        compact
+          ? `<h${level} id="${id}"><a href="#${id}">${text}</a></h${level}>`
+          : `<h${level} id="${id}" class="group/heading scroll-mt-20 ${fontFamily} font-semibold tracking-tight ${sizes} ${margin}"><a href="#${id}" class="no-underline" aria-label="Anchor link to: ${escape(plain)}"><span class="mr-2 select-none text-[var(--color-muted-foreground)] opacity-0 transition-opacity group-hover/heading:opacity-60">#</span>${text}</a></h${level}>`,
       );
       i += 1;
       continue;
@@ -206,11 +217,11 @@ export function renderMarkdownWithHeadings(
     if (/^- /.test(line)) {
       const buf: string[] = [];
       while (i < lines.length && /^- /.test(lines[i]!)) {
-        buf.push(`<li>${inline(lines[i]!.replace(/^- /, ""))}</li>`);
+        buf.push(`<li>${inline(lines[i]!.replace(/^- /, ""), compact)}</li>`);
         i += 1;
       }
       out.push(
-        `<ul class="my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-100/90">${buf.join("")}</ul>`,
+        `<ul${presentationClass(compact, "my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-100/90")}>${buf.join("")}</ul>`,
       );
       continue;
     }
@@ -222,8 +233,9 @@ export function renderMarkdownWithHeadings(
         i += 1;
       }
       out.push(
-        `<blockquote class="my-5 rounded-r-lg border-l-2 border-cyan-400/50 bg-[var(--color-card)]/40 px-4 py-3 text-sm italic leading-relaxed text-[var(--color-muted-foreground)]">${inline(
+        `<blockquote${presentationClass(compact, "my-5 rounded-r-lg border-l-2 border-cyan-400/50 bg-[var(--color-card)]/40 px-4 py-3 text-sm italic leading-relaxed text-[var(--color-muted-foreground)]")}>${inline(
           buf.join(" "),
+          compact,
         )}</blockquote>`,
       );
       continue;
@@ -255,22 +267,22 @@ export function renderMarkdownWithHeadings(
       const headHtml = headerCells
         .map(
           (c, idx) =>
-            `<th class="border-b border-[var(--color-border)] px-3 py-2 font-semibold ${alignClass(idx)}">${inline(c)}</th>`,
+            `<th class="${compact ? "" : "border-b border-[var(--color-border)] px-3 py-2 font-semibold "}${alignClass(idx)}">${inline(c, compact)}</th>`,
         )
         .join("");
       const bodyHtml = bodyRows
         .map(
           (row) =>
-            `<tr class="transition-colors hover:bg-[var(--color-card)]/30">${row
+            `<tr${presentationClass(compact, "transition-colors hover:bg-[var(--color-card)]/30")}>${row
               .map(
                 (c, idx) =>
-                  `<td class="border-b border-[var(--color-border)]/60 px-3 py-2 align-top ${alignClass(idx)}">${inline(c)}</td>`,
+                  `<td class="${compact ? "" : "border-b border-[var(--color-border)]/60 px-3 py-2 align-top "}${alignClass(idx)}">${inline(c, compact)}</td>`,
               )
               .join("")}</tr>`,
         )
         .join("");
       out.push(
-        `<div class="my-5 overflow-x-auto rounded-lg border border-[var(--color-border)]/70"><table class="w-full border-collapse text-sm leading-relaxed text-zinc-100/90"><thead class="bg-[var(--color-card)]/40"><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`,
+        `<div${presentationClass(compact, "my-5 overflow-x-auto rounded-lg border border-[var(--color-border)]/70")}><table${presentationClass(compact, "w-full border-collapse text-sm leading-relaxed text-zinc-100/90")}><thead${presentationClass(compact, "bg-[var(--color-card)]/40")}><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`,
       );
       continue;
     }
@@ -298,7 +310,7 @@ export function renderMarkdownWithHeadings(
       i += 1;
     }
     out.push(
-      `<p class="my-3 text-sm leading-relaxed text-zinc-100/90">${inline(buf.join(" "))}</p>`,
+      `<p${presentationClass(compact, "my-3 text-sm leading-relaxed text-zinc-100/90")}>${inline(buf.join(" "), compact)}</p>`,
     );
   }
   return { html: out.join("\n"), headings };

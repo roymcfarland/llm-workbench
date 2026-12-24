@@ -39,7 +39,7 @@ export default async function ApiReferenceDocsPage() {
       ...packageReference,
       html: renderMarkdownWithHeadings(
         await getApiReferenceMarkdown(packageReference.name),
-        { idPrefix: packageReference.name },
+        { idPrefix: packageReference.name, compact: true },
       ).html,
     })),
   );
@@ -177,6 +177,7 @@ export default async function ApiReferenceDocsPage() {
                     {reference.title}
                   </h2>
                   <div
+                    className="api-reference"
                     // Generated from this repository's public JSDoc at build time.
                     dangerouslySetInnerHTML={{ __html: reference.html }}
                   />
