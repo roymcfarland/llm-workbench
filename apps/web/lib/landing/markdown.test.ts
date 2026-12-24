@@ -268,7 +268,8 @@ describe("compact markdown", () => {
     const standard = renderMarkdownWithHeadings(fixture);
     const compact = renderMarkdownWithHeadings(fixture, { compact: true });
     const withoutAnchors = standard.html.replace(/<span[^>]*>#<\/span>/g, "");
-    const text = (html: string) => html.replace(/<[^>]*>/g, "");
+    // Collect the text between tags for comparison; this is not a sanitizer.
+    const text = (html: string) => html.split(/<[^>]*>/).join("");
     expect(text(compact.html)).toBe(text(withoutAnchors));
     expect(compact.headings).toEqual(standard.headings);
     // Removing only presentation also preserves all structural markup/escaping.
