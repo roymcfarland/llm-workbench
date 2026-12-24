@@ -776,7 +776,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
   email-rendering chain. Neither vulnerable function is called, and no
   compatible patched chain exists; the dated exception records runnable
   REVISIT checks and the conditions that void it. Removed `GHSA-fc5q-39xc-vjpf`,
-  withdrawn upstream on 2026-11-18. The high/critical threshold is unchanged. (#PR_NUMBER)
+  withdrawn upstream on 2026-11-18. The high/critical threshold is unchanged. (#337)
 
 - **Noted a second dev-only `minimatch` advisory (2026-12-03).** The informational
   TypeDoc note in `audit-ci.jsonc` now also names `GHSA-c859-jr93-m5j4`
