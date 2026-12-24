@@ -1,6 +1,6 @@
 import "server-only";
 
-import { render } from "@react-email/render";
+import { renderEmail } from "@/emails/render";
 import { Resend } from "resend";
 
 import {
@@ -143,7 +143,7 @@ export async function notifyRunCompletion(
 
   try {
     const client = getResend(apiKey);
-    const html = await render(RunCompletionEmail(templateProps));
+    const html = await renderEmail(RunCompletionEmail(templateProps));
     const { data, error } = await client.emails.send(
       {
         from,

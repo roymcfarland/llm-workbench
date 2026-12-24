@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { render } from "@react-email/render";
+import { renderEmail } from "./render";
 import * as Email from "./primitives";
 import { describe, expect, it } from "vitest";
 import { RunCompletionExamples } from "../lib/notifications/__fixtures__/run-completion.fixture";
@@ -7,7 +7,7 @@ import { RunCompletionExamples } from "../lib/notifications/__fixtures__/run-com
 describe("run-completion email HTML compatibility", () => {
   for (const [status, Example] of Object.entries(RunCompletionExamples)) {
     it(`preserves the original ${status} HTML through web`, async () => {
-      await expect(await render(Example())).toMatchFileSnapshot(
+      await expect(await renderEmail(Example())).toMatchFileSnapshot(
         `./__snapshots__/run-completion.${status}.html`,
       );
     });
@@ -65,7 +65,7 @@ const primitiveCases = [
 describe("local primitive compatibility with the original packages", () => {
   for (const reference of primitiveCases) {
     it(`preserves ${reference.name}`, async () => {
-      const html = await render(reference.email());
+      const html = await renderEmail(reference.email());
       expect(createHash("sha256").update(html).digest("hex")).toBe(reference.sha256);
     });
   }

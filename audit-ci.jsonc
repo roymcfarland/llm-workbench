@@ -21,8 +21,7 @@
   // and trains force-merging -- a worse security posture than green CI that fails
   // only on what is actually severe and actionable. High/critical advisories are
   // rare, warrant breaking the build, and are usually fixable.
-  // Current-tree snapshot (2026-12-24): two dated domutils advisory entries
-  // for unreachable functions in the production email-rendering chain.
+  // Current-tree snapshot (2026-12-24): no allowlisted advisories.
   // Run `npm audit` for current findings.
   //
   // Current moderate advisory note (informational)
@@ -61,34 +60,8 @@
   // RESOLVED -- picomatch GHSA-fc5q-39xc-vjpf was withdrawn upstream on
   // 2026-11-18; the allowlist entry was removed on 2026-12-24.
   //
-  // Accepted 2026-12-24: two high-severity domutils advisories:
-  //   GHSA-42h4-gpjh-8xhf: excessive CPU use in removeSubsets(), affects
-  //     >=1.3.0 <=4.0.2; fixed in 4.1.0, with no fix for domutils 3.x.
-  //   GHSA-67qx-9g9r-35qr: memory growth in getFeed() from nested feed
-  //     items, affects >=2.8.0 <=4.0.2; fixed in 4.1.0.
-  // Production dependency path:
-  //   @llm-workbench/web -> @react-email/render@2.3.1 -> html-to-text@10.0.1
-  //   -> htmlparser2@10.1.0 -> domutils@3.2.2.
-  // Class 3 UNREACHABLE: only htmlparser2 references domutils in the installed
-  // tree; it calls getFeed() inside parseFeed() and re-exports DomUtils.
-  // html-to-text, selderee and @selderee/plugin-htmlparser2 have no references
-  // to removeSubsets, getFeed, parseFeed or DomUtils. @react-email/render
-  // calls html-to-text only through toPlainText() or the plainText option.
-  // The sole production caller, apps/web/lib/notifications/email.ts, calls
-  // render(RunCompletionEmail(...)) with a first-party template and no options.
-  // `git grep -nE 'plainText|toPlainText|removeSubsets|getFeed|parseFeed' --
-  // apps packages examples scripts ':!*.md'` returns no matches (join lines).
-  // No compatible patched chain: latest @react-email/render 2.3.2 requires
-  // html-to-text ^10.0.1; latest html-to-text 10.0.1 requires htmlparser2
-  // ^10.1.0; htmlparser2 10.1.0 requires domutils ^3.2.2. An override to 4.x
-  // forces a major outside its parent's supported range: class 2 NOT WORTH
-  // THE FIX under the policy above, given the unreachable vulnerable paths.
-  // REVISIT (run each command):
-  //   npm view @react-email/render@latest dependencies.html-to-text
-  //   npm view html-to-text@latest dependencies.htmlparser2
-  //   npm ls domutils
-  // Remove both entries once a compatible chain resolves domutils to >=4.1.0.
-  // Any use of plainText, toPlainText, parseFeed or getFeed, or parsing
-  // untrusted HTML or feeds through this chain, voids this exception.
-  "allowlist": ["GHSA-42h4-gpjh-8xhf", "GHSA-67qx-9g9r-35qr"]
+  // RESOLVED (2026-12-24, this PR): GHSA-42h4-gpjh-8xhf and
+  // GHSA-67qx-9g9r-35qr were removed with @react-email/render and its
+  // transitive domutils dependency; first-party emails use a local renderer.
+  "allowlist": []
 }
