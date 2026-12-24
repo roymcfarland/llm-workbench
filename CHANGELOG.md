@@ -770,6 +770,14 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Security
 
+- **Accepted two unreachable `domutils` advisories (2026-12-24) and retired the withdrawn `picomatch` entry.**
+  Allowlisted `GHSA-42h4-gpjh-8xhf` (`removeSubsets()` CPU use) and
+  `GHSA-67qx-9g9r-35qr` (`getFeed()` memory growth) in the production
+  email-rendering chain. Neither vulnerable function is called, and no
+  compatible patched chain exists; the dated exception records runnable
+  REVISIT checks and the conditions that void it. Removed `GHSA-fc5q-39xc-vjpf`,
+  withdrawn upstream on 2026-11-18. The high/critical threshold is unchanged. (#PR_NUMBER)
+
 - **Noted a second dev-only `minimatch` advisory (2026-12-03).** The informational
   TypeDoc note in `audit-ci.jsonc` now also names `GHSA-c859-jr93-m5j4`
   (moderate; `minimatch.escape()`; affects 7.4.0 to 11.0.7, fixed only in 11.0.8).
