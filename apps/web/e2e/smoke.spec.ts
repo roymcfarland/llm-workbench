@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 
+import { API_REFERENCE_SECTIONS } from "../lib/landing/api-reference-sections";
+
 test.describe("Public smoke (no sign-in)", () => {
   test("unmatched dotted paths render a normal 404 without a Clerk error", async ({
     request,
@@ -13,16 +15,32 @@ test.describe("Public smoke (no sign-in)", () => {
     }
   });
 
-  test("GET /docs/api stays below the crawler HTML size limit", async ({ request }) => {
-    const res = await request.get("/docs/api");
-    expect(res.status()).toBe(200);
-    const html = await res.text();
-    expect(html).not.toContain("not yet generated");
-    expect(html).toContain('id="runtime"');
-    expect(html).toContain('id="mcp"');
-    // Googlebot reads the first 2 MB; if this trips, split the page by package
-    // instead of raising the number.
-    expect(Buffer.byteLength(html, "utf8")).toBeLessThan(1_900_000);
+  test("API index and sections stay below crawler limits with valid symbol links", async ({ request }) => {
+    const pages = new Map<string, string>();
+    for (const path of ["/docs/api", ...API_REFERENCE_SECTIONS.map((s) => `/docs/api/${s.slug}`)]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      const html = await res.text();
+      expect(html, path).not.toContain("not yet generated");
+      // Googlebot reads the first 2 MB. If this trips, split further rather than
+      // raise the number; leave room for the reference to grow.
+      expect(Buffer.byteLength(html, "utf8"), path).toBeLessThan(path === "/docs/api" ? 400_000 : 1_400_000);
+      pages.set(path, html);
+    }
+    const index = pages.get("/docs/api")!;
+    for (const packageName of ["runtime", "ui", "adapters-react", "ai-sdk", "mcp"]) {
+      expect(index).toContain(`id="${packageName}"`);
+    }
+    const links = [...index.matchAll(/<a[^>]+href="(\/docs\/api\/[^"#]+)#([^"#]+)"/g)];
+    expect(links.length).toBeGreaterThan(100);
+    for (const [, path, id] of links) {
+      expect(pages.get(path!), `${path}#${id}`).toContain(`id="${id}"`);
+      expect(index).toContain(`id="${id}"`);
+    }
+  });
+
+  test("an unknown API section returns 404", async ({ request }) => {
+    expect((await request.get("/docs/api/not-a-section")).status()).toBe(404);
   });
 
   test("GET /api/health", async ({ request }) => {

@@ -34,6 +34,8 @@ export default defineConfig({
         "app/blog/twitter-image.tsx",
         "app/docs/api/opengraph-image.tsx",
         "app/docs/api/twitter-image.tsx",
+        "app/docs/api/[section]/opengraph-image.tsx",
+        "app/docs/api/[section]/twitter-image.tsx",
         "app/docs/architecture/opengraph-image.tsx",
         "app/docs/architecture/twitter-image.tsx",
         "app/docs/getting-started/opengraph-image.tsx",

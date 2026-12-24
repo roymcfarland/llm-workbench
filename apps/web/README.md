@@ -36,7 +36,15 @@ and the SQL migration, including the trade-offs below.
 | `/blog/tags/[tag]` | Articles filtered by tag. Topics with fewer than 3 posts render `noindex, follow` and are left out of the sitemap. |
 | `/docs/getting-started` | Integration quickstart (**public**). |
 | `/docs/architecture` | Package and reference-app architecture (**public**). |
-| `/docs/api` | Generated package API reference (**public**). |
+| `/docs/api` | Generated API symbol index (**public**). |
+| `/docs/api/runtime-classes` | Runtime classes (**public**). |
+| `/docs/api/runtime-types` | Runtime interfaces and type aliases (**public**). |
+| `/docs/api/runtime-variables` | Runtime variables (**public**). |
+| `/docs/api/runtime-functions` | Runtime functions (**public**). |
+| `/docs/api/ui` | UI package API reference (**public**). |
+| `/docs/api/adapters-react` | React adapters API reference (**public**). |
+| `/docs/api/ai-sdk` | AI SDK package API reference (**public**). |
+| `/docs/api/mcp` | MCP package API reference (**public**). |
 | `/docs/protocol` | Protocol overview (**public**). |
 | `/faq` | Frequently asked questions (**public**). |
 
