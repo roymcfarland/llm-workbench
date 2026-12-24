@@ -9,12 +9,11 @@ import { WORKBENCH_PROTOCOL_VERSION } from "@llm-workbench/runtime";
 import { Button } from "@/components/ui/button";
 import { CodeDiff } from "@/components/landing/code-diff";
 import { HeroAtmosphereSlot } from "@/components/landing/hero-atmosphere-slot";
-import { HeroLiveRun } from "@/components/landing/hero-live-run";
+import { HeroWorkflow } from "@/components/landing/hero-workflow";
 import { LandingFinalCta } from "@/components/landing/landing-final-cta";
 import { LandingHorizon } from "@/components/landing/landing-horizon";
 import { OrbitFeatures } from "@/components/landing/orbit-features";
 import { SectionReveal } from "@/components/landing/section-reveal";
-import { StaticWorkflowSvg } from "@/components/landing/static-workflow-svg";
 import { TelemetryRain } from "@/components/landing/telemetry-rain";
 import { getTotalRunsCount } from "@/lib/landing/runs-count";
 import { PlaygroundMarketingLink } from "@/components/playground-marketing-link";
@@ -107,10 +106,10 @@ export default async function LandingPage() {
             </p>
 
             <div className="order-2 flex flex-col gap-6 lg:col-start-1 lg:row-start-2">
+              {/* Keep LCP text visible immediately; entry fades delay simulated paint. */}
               <h1
                 id="hero-heading"
-                className="landing-reveal font-serif text-4xl font-semibold tracking-tight text-balance drop-shadow-sm sm:text-5xl lg:text-[4.1rem] lg:leading-[1.02]"
-                style={{ animationDelay: "0.09s" }}
+                className="font-serif text-4xl font-semibold tracking-tight text-balance drop-shadow-sm sm:text-5xl lg:text-[4.1rem] lg:leading-[1.02]"
               >
                 Ship LLM agents you can debug,{" "}
                 <span className="aurora-shift bg-gradient-to-br from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
@@ -119,8 +118,7 @@ export default async function LandingPage() {
               </h1>
 
               <p
-                className="landing-reveal max-w-xl text-balance text-base leading-relaxed text-[var(--color-muted-foreground)] sm:text-lg"
-                style={{ animationDelay: "0.16s" }}
+                className="max-w-xl text-balance text-base leading-relaxed text-[var(--color-muted-foreground)] sm:text-lg"
               >
                 LLM Workbench turns each run of your agent into a tamper-evident,
                 model-agnostic, human-gated bundle: trace events, artifacts, gates,
@@ -183,27 +181,7 @@ export default async function LandingPage() {
               className="landing-reveal order-4 relative mt-4 lg:col-start-2 lg:row-start-2 lg:mt-0 lg:flex lg:h-full lg:min-h-0 lg:self-stretch"
               style={{ animationDelay: "0.14s" }}
             >
-              <div
-                data-static-fallback
-                className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)]/45 p-3 shadow-2xl backdrop-blur-md data-[hidden=true]:hidden"
-              >
-                <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background)]/40">
-                  <StaticWorkflowSvg />
-                </div>
-                <div className="mt-2 grid grid-cols-3 gap-1 font-mono text-[10px] text-[var(--color-muted-foreground)]">
-                  <span>step_started · setCircuits</span>
-                  <span>model_io · 300ms</span>
-                  <span>step_completed · launch</span>
-                </div>
-              </div>
-              <noscript>
-                <p className="mt-3 text-xs text-[var(--color-muted-foreground)]">
-                  JavaScript is disabled — showing a static workflow snapshot.
-                </p>
-              </noscript>
-              <div className="mt-0 lg:absolute lg:inset-0 lg:flex lg:h-full lg:w-full lg:self-stretch">
-                <HeroLiveRun className="lg:h-full lg:self-stretch" />
-              </div>
+              <HeroWorkflow />
             </div>
           </section>
         </div>

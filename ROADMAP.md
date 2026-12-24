@@ -16,19 +16,37 @@ Feature requests and bug reports are welcome; see
 ## Current priorities
 
 ### Marketing-page performance
-Largest Contentful Paint on `/` is ~6.3s against Google's 2.5s "good" threshold.
-Two changes already landed (Clerk no longer loads for anonymous visitors;
-reduced-motion visitors skip the three.js hero), taking LCP from 9.4s.
+The main LCP delay on `/` was the headline and intro starting invisible under
+`landing-reveal`. Lighthouse simulation treated that text as waiting for the
+page's JavaScript. Showing both immediately fixes that delay; the badge,
+buttons, footnote and diagram wrapper retain their entry fades.
 
-The remaining opportunity is measured but not scoped: stubbing the marketing
-client islands entirely is worth **−2.80s LCP / −507KB**, so the ceiling is real.
-The two candidates are React Flow (~277KB, rendered non-interactively in the hero)
-and the three.js post-processing pass (~58KB transferred).
+A local production-build comparison on 2026-12-24 (baseline `150150d`, Lighthouse
+13.6.0, mobile defaults, three alternating runs per build and throttling method)
+measured the following LCP values. The headline was the LCP element in every run.
 
-**Do not scope another lazy-load or deferral slice.** Three separate experiments
-established that deferring moves zero bytes and roughly zero LCP; only *removing*
-bytes helps. Both remaining levers trade visual quality for speed, so they need a
-product decision, not just an implementation.
+| Throttling | Baseline runs (s) | New runs (s) | Median, baseline → new |
+| --- | --- | --- | --- |
+| Simulated | 6.664, 6.671, 6.674 | 0.917, 0.915, 0.915 | 6.671 → 0.915s |
+| Applied (`devtools`) | 1.963, 1.955, 1.948 | 1.803, 1.811, 1.821 | 1.955 → 1.811s |
+
+These are local lab results, not visitor measurements. The large simulated
+improvement must not be presented as a several-fold speedup for visitors.
+The earlier prototype isolated the fade effect (about 1.1s simulated with the
+old diagram versus 6.7–6.8s with fades); removing bytes is not the only way to
+improve LCP. Earlier lazy-loading experiments alone did not improve it.
+
+The hero's live React Flow diagram and fallback swap are replaced by a
+server-rendered, CSS-highlighted example with all three steps visible.
+Home-page script transfer falls from 710,191 to 549,880 bytes (about 157 KiB
+removed); uncompressed script resources fall from 2,423,320 to 1,923,194 bytes.
+No loaded home-page script contains React Flow. The shared UI package remains
+in use by the playground and run pages. All six new-build Lighthouse runs
+recorded zero layout shift.
+
+**Owner decision:** keep the 3D stars, glowing rings, their loading and their
+look unchanged. The three.js background is not a remaining approved removal
+or deferral target. Any future visual tradeoff needs a separate product decision.
 
 ### Search indexing
 Sitemap hygiene shipped and the sitemap has been resubmitted. Blog topic pages
