@@ -523,6 +523,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Fixed
 
+- Load a single copy of three.js on the home page by updating `postprocessing` to 6.39.6, add a browser regression guard, and hold three.js 0.188+ until stable `postprocessing` supports it. (#PR_NUMBER)
+
 - Shrink `/docs/api` below Googlebot's 2 MB HTML limit with opt-in compact markdown and scoped styles, preserving its content, heading ids, and URLs. (#336)
 
 - The `tenant_isolation` policy on `public.runs` wraps `current_setting('request.jwt.claim.tenant_id', true)` in `(select ...)` in both `using` and `with check`, so Postgres reads the claim once per query instead of once per row (Supabase advisor lint 0003). Rows visible to each tenant are unchanged; the hosted policy updates when `0001_init.sql` is re-run. (#330)
