@@ -78,6 +78,11 @@ decision is not re-litigated each time Dependabot reopens them:
   `baseUrl`. The `typescript >=6.1.0` ignore in `.github/dependabot.yml` keeps
   6.0.x patches eligible. Remove it when `typescript-eslint` supports TypeScript
   6.1+/7 and the script no longer writes `baseUrl`.
+- **three.js 0.188 and newer.** Stable `postprocessing` caps three.js below
+  0.188; newer versions install a second copy on the home page. The
+  `three >=0.188.0` ignore in `.github/dependabot.yml` holds these updates.
+  Remove or raise it when `npm view postprocessing@latest peerDependencies.three`
+  allows 0.188 or later.
 - **Express 5.** No advisory; confined to a private example workspace with no
   tests and no CI coverage, so there would be nothing to verify the upgrade
   against.

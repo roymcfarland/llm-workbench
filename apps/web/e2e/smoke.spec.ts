@@ -273,6 +273,28 @@ test.describe("Home hero", () => {
     });
   }
 
+  test("home loads three.js without multiple instances", async ({ page }) => {
+    const messages: string[] = [];
+    const scripts: Promise<string>[] = [];
+    page.on("console", (message) => messages.push(message.text()));
+    page.on("response", (response) => {
+      if (response.request().resourceType() === "script" && response.ok()) {
+        scripts.push(response.text());
+      }
+    });
+
+    await page.goto("/");
+    // The dynamic hero imports three.js even when WebGL cannot create a canvas.
+    await expect.poll(async () => (await Promise.all(scripts)).some((body) =>
+      body.includes("Multiple instances of Three.js"),
+    )).toBe(true);
+    // Its import-time marker proves the loaded code actually ran.
+    await page.waitForFunction(() => "__THREE__" in window);
+    await page.waitForLoadState("networkidle");
+    expect(messages.filter((message) => message.includes("Multiple instances of Three.js")))
+      .toEqual([]);
+  });
+
   test("home loads no React Flow script", async ({ page }) => {
     const scripts: Promise<{ url: string; body: string }>[] = [];
     page.on("response", (response) => {
