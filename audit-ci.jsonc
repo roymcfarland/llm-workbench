@@ -60,7 +60,7 @@
   // RESOLVED -- picomatch GHSA-fc5q-39xc-vjpf was withdrawn upstream on
   // 2026-11-18; the allowlist entry was removed on 2026-12-24.
   //
-  // RESOLVED (2026-12-24, this PR): GHSA-42h4-gpjh-8xhf and
+  // RESOLVED (2026-12-24, #338): GHSA-42h4-gpjh-8xhf and
   // GHSA-67qx-9g9r-35qr were removed with @react-email/render and its
   // transitive domutils dependency; first-party emails use a local renderer.
   "allowlist": []

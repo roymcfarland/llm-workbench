@@ -157,6 +157,10 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Changed
 
+- Replace the home hero’s live diagram with a server-rendered workflow example and show its headline and intro immediately, reducing script transfer while preserving the 3D stars and rings. (#341)
+
+- Split `/docs/api` into a symbol index and eight section pages, retaining existing symbol anchors and keeping generated reference pages below crawler size limits. (#340)
+
 - Replaced deprecated `@react-email/components` with local run-completion email
   primitives and retained its MIT notice. Run-completion emails are rendered
   in-app with the web renderer and sent to Resend as HTML, preserving the
@@ -518,6 +522,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
   surface.
 
 ### Fixed
+
+- Load a single copy of three.js on the home page by updating `postprocessing` to 6.39.6, add a browser regression guard, and hold three.js 0.188+ until stable `postprocessing` supports it. (#342)
 
 - Shrink `/docs/api` below Googlebot's 2 MB HTML limit with opt-in compact markdown and scoped styles, preserving its content, heading ids, and URLs. (#336)
 

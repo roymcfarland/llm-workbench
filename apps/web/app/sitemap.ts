@@ -6,6 +6,7 @@ import {
   getPostsByTag,
   isIndexableTagCount,
 } from "@/lib/blog";
+import { API_REFERENCE_SECTIONS } from "@/lib/landing/api-reference-sections";
 import { siteOrigin } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -36,6 +37,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/docs/getting-started", priority: 0.8, changeFrequency: "monthly" },
     { path: "/docs/architecture", priority: 0.76, changeFrequency: "monthly" },
     { path: "/docs/api", priority: 0.74, changeFrequency: "weekly" },
+    ...API_REFERENCE_SECTIONS.map((section) => ({
+      path: `/docs/api/${section.slug}`,
+      priority: 0.73,
+      changeFrequency: "weekly" as const,
+    })),
     { path: "/runs/demo", priority: 0.72, changeFrequency: "monthly" },
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
   ];

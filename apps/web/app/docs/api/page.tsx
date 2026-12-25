@@ -4,9 +4,9 @@ import Link from "next/link";
 
 import {
   API_REFERENCE_PACKAGES,
-  getApiReferenceMarkdown,
+  getApiReferenceSections,
 } from "@/lib/landing/api-reference-loader";
-import { renderMarkdownWithHeadings } from "@/lib/landing/markdown";
+import { getApiReferenceSymbols, renderApiReferenceSection } from "@/lib/landing/api-reference-sections";
 import { GITHUB_URL, SITE_NAME, siteOrigin } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -37,10 +37,12 @@ export default async function ApiReferenceDocsPage() {
   const references = await Promise.all(
     API_REFERENCE_PACKAGES.map(async (packageReference) => ({
       ...packageReference,
-      html: renderMarkdownWithHeadings(
-        await getApiReferenceMarkdown(packageReference.name),
-        { idPrefix: packageReference.name, compact: true },
-      ).html,
+      sections: (await getApiReferenceSections(packageReference.name)).map((entry) => ({
+        ...entry,
+        symbols: getApiReferenceSymbols(renderApiReferenceSection(entry, {
+          idPrefix: packageReference.name,
+        }).headings),
+      })),
     })),
   );
   const origin = await siteOrigin();
@@ -176,11 +178,22 @@ export default async function ApiReferenceDocsPage() {
                   <h2 className="mt-10 mb-4 font-serif text-2xl font-semibold tracking-tight first:mt-0">
                     {reference.title}
                   </h2>
-                  <div
-                    className="api-reference"
-                    // Generated from this repository's public JSDoc at build time.
-                    dangerouslySetInnerHTML={{ __html: reference.html }}
-                  />
+                  {reference.sections.map(({ section, markdown, symbols }) => (
+                    <div key={section.slug} className="mt-6">
+                      <h3 className="font-serif text-lg font-semibold">
+                        <Link href={`/docs/api/${section.slug}`} className="text-cyan-300 hover:underline">{section.title}</Link>
+                      </h3>
+                      <p className="mt-2 text-sm text-[var(--color-muted-foreground)]">{section.description}</p>
+                      <ul className="mt-3 grid gap-x-6 gap-y-2 font-mono text-xs sm:grid-cols-2">
+                        {symbols.map((symbol) => (
+                          <li key={symbol.id} id={symbol.id} className="scroll-mt-20 break-words">
+                            <Link href={`/docs/api/${section.slug}#${symbol.id}`} className="text-cyan-300 hover:underline">{symbol.name}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                      {markdown.includes("not yet generated") && <p className="mt-3 text-sm text-[var(--color-muted-foreground)]">API reference not yet generated for this build. Run <code>npm run docs:api</code> and reload.</p>}
+                    </div>
+                  ))}
                 </section>
               ))}
             </article>

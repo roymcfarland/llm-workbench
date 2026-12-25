@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as emailRenderer from "@/emails/render";
+
 const { sendMock, ResendCtorMock } = vi.hoisted(() => {
   const send = vi.fn();
   // vi.fn arrow factories cannot be invoked with `new`; use a real function
@@ -110,6 +112,7 @@ describe("notifyRunCompletion", () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     process.env = { ...ORIGINAL_ENV };
   });
 
@@ -236,6 +239,21 @@ describe("notifyRunCompletion", () => {
       siteOrigin: SITE_ORIGIN,
     });
     expect(result).toEqual({ ok: false, reason: "send-threw" });
+  });
+
+  it("returns send-threw without sending when renderEmail rejects", async () => {
+    process.env.RESEND_API_KEY = "re_test_key";
+    process.env.RESEND_FROM = "agent@example.com";
+    const render = vi.spyOn(emailRenderer, "renderEmail")
+      .mockRejectedValueOnce(new Error("render failed"));
+    const result = await notifyRunCompletion({
+      run: RUN,
+      recipientEmail: RECIPIENT,
+      siteOrigin: SITE_ORIGIN,
+    });
+    expect(render).toHaveBeenCalledTimes(1);
+    expect(result).toEqual({ ok: false, reason: "send-threw" });
+    expect(sendMock).not.toHaveBeenCalled();
   });
 
   it("treats an empty data.id as send-failed", async () => {
