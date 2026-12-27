@@ -157,6 +157,10 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Changed
 
+- **Updated development-only `audit-ci` from 7.1.0 to 8.1.0.** This major
+  tooling update leaves the audit gate's high/critical threshold and allowlist
+  unchanged. (#344)
+
 - Replace the home hero’s live diagram with a server-rendered workflow example and show its headline and intro immediately, reducing script transfer while preserving the 3D stars and rings. (#341)
 
 - Split `/docs/api` into a symbol index and eight section pages, retaining existing symbol anchors and keeping generated reference pages below crawler size limits. (#340)
@@ -777,6 +781,33 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
   bundles with a clean message and cap serialized input at 25 MiB.
 
 ### Security
+
+- **Patched development-only `minimatch` and `semver` copies.** Lockfile-only:
+  `minimatch` 11.0.9 → 11.0.21 under `@eslint/config-array` and
+  11.0.10 → 11.0.21 under `eslint` clear low-severity
+  `GHSA-3924-r96c-gp9w`; four `semver` copies under `@babel/core`,
+  `@babel/helper-compilation-targets`, `eslint-config-next` and
+  `node-exports-info` move 6.3.1 → 6.3.2, clearing moderate
+  `GHSA-rfgr-cjwv-66j6`. Both updates affect development tooling only. The
+  TypeDoc `minimatch` 10.x chain remains as documented in `audit-ci.jsonc`.
+  (#TBD)
+
+- **Recorded the Next.js security update from 16.4.6 to 16.5.3.** Adopts the
+  fixes released in 16.5.2 for high-severity `GHSA-4f2j-f7g9-g3gf`,
+  `GHSA-rq6j-fh97-5944`, `GHSA-88fg-wmqf-r2vf`, `GHSA-8887-pcm3-cj28` and
+  `GHSA-7v27-pfr2-q832`, and moderate `GHSA-v7pf-f7p7-pj9g`,
+  `GHSA-v3w4-h9c5-whmh` and `GHSA-ccxq-p9j9-rxm5`. Shipped in a grouped
+  update of 31 packages; the other notable update was Clerk (`@clerk/nextjs`)
+  7.10.10 → 7.15.3. (#343)
+
+- **Recorded the `hono` security update from 4.13.18 to 4.13.28.** The upstream
+  advisory ranges include 4.13.18 and exclude 4.13.28 for high-severity
+  `GHSA-mw99-gmf7-9h45`; moderate `GHSA-4g8q-x826-x59j`,
+  `GHSA-j3r2-rrfw-mq2r`, `GHSA-35wx-x9pq-979x`, `GHSA-w7f3-43qv-6mx9`,
+  `GHSA-wc4m-2pcm-27j4`, `GHSA-c3fr-c59r-vjqg`, `GHSA-586x-c76g-h528`,
+  `GHSA-656w-x92q-369m` and `GHSA-mhwf-w6q6-q58w`; and low-severity
+  `GHSA-fchq-xxfc-3c5m`. `hono` is a dependency of `@modelcontextprotocol/sdk`
+  and a peer dependency of `@hono/node-server`. (#335)
 
 - **Removed the email renderer dependency and its two high-severity advisories.**
   A local renderer preserves byte-identical run-completion HTML, removes the
