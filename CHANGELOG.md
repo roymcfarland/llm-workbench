@@ -790,7 +790,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
   `node-exports-info` move 6.3.1 → 6.3.2, clearing moderate
   `GHSA-rfgr-cjwv-66j6`. Both updates affect development tooling only. The
   TypeDoc `minimatch` 10.x chain remains as documented in `audit-ci.jsonc`.
-  (#TBD)
+  (#345)
 
 - **Recorded the Next.js security update from 16.4.6 to 16.5.3.** Adopts the
   fixes released in 16.5.2 for high-severity `GHSA-4f2j-f7g9-g3gf`,
