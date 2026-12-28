@@ -527,7 +527,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Fixed
 
-- `/docs` now redirects to `/docs/getting-started` instead of sending signed-out visitors to sign-in. (#TBD)
+- `/docs` now redirects to `/docs/getting-started` instead of sending signed-out visitors to sign-in. (#347)
 
 - Load a single copy of three.js on the home page by updating `postprocessing` to 6.39.6, add a browser regression guard, and hold three.js 0.188+ until stable `postprocessing` supports it. (#342)
 
