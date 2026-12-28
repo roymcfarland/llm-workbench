@@ -34,6 +34,7 @@ and the SQL migration, including the trade-offs below.
 | `/blog` | Blog index (Markdown sources under `content/blog/`). |
 | `/blog/[slug]` | Individual article (static paths from `.md` front matter). |
 | `/blog/tags/[tag]` | Articles filtered by tag. Topics with fewer than 3 posts render `noindex, follow` and are left out of the sitemap. |
+| `/docs` | Redirects to `/docs/getting-started` (**public**). |
 | `/docs/getting-started` | Integration quickstart (**public**). |
 | `/docs/architecture` | Package and reference-app architecture (**public**). |
 | `/docs/api` | Generated API symbol index (**public**). |

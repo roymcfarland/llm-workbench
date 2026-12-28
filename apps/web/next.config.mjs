@@ -55,9 +55,17 @@ const nextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 
-  /** Legacy URLs from an earlier seeded blog reshaping */
   async redirects() {
     return [
+      // `/docs` has no index page. Config redirects run before `proxy.ts`, so
+      // signed-out visitors reach the docs instead of the sign-in page.
+      // Temporary, so a real docs index can replace it later.
+      {
+        source: "/docs",
+        destination: "/docs/getting-started",
+        permanent: false,
+      },
+      /** Legacy URLs from an earlier seeded blog reshaping */
       {
         source: "/blog/audit-trails-for-llm-agents",
         destination: "/blog/what-llm-workbench-solves",

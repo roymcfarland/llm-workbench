@@ -43,6 +43,13 @@ test.describe("Public smoke (no sign-in)", () => {
     expect((await request.get("/docs/api/not-a-section")).status()).toBe(404);
   });
 
+  test("GET /docs redirects signed-out visitors to getting started", async ({ request }) => {
+    const res = await request.get("/docs?utm_source=test", { maxRedirects: 0 });
+    expect(res.status()).toBe(307);
+    expect(res.headers()["location"]).toBe("/docs/getting-started?utm_source=test");
+    expect((await request.get("/docs")).status()).toBe(200);
+  });
+
   test("GET /api/health", async ({ request }) => {
     const res = await request.get("/api/health");
     expect(res.ok()).toBeTruthy();
