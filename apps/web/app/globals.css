@@ -35,6 +35,8 @@
   --color-border: oklch(0.92 0.004 286.32);
   --color-input: oklch(0.92 0.004 286.32);
   --color-ring: oklch(0.705 0.015 286.067);
+  /* Links and accent labels in blog posts and docs: cyan-800, cyan-300 in dark. */
+  --color-link: oklch(0.45 0.085 224.283);
 }
 
 /* Dark theme tokens, applied when the html element carries the `dark` class.
@@ -59,6 +61,7 @@
   --color-border: oklch(1 0 0 / 10%);
   --color-input: oklch(1 0 0 / 12%);
   --color-ring: oklch(0.552 0.016 285.938);
+  --color-link: oklch(0.865 0.127 207.078);
 }
 
 /* Make next-themes' `class` strategy a known dark variant for Tailwind v4. */
@@ -137,10 +140,10 @@
       }
     }
     p {
-      @apply my-3 text-sm leading-relaxed text-zinc-100/90;
+      @apply my-3 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90;
     }
     ul {
-      @apply my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-100/90;
+      @apply my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90;
     }
     blockquote {
       @apply my-5 rounded-r-lg border-l-2 border-cyan-400/50 bg-[var(--color-card)]/40 px-4 py-3 text-sm italic leading-relaxed text-[var(--color-muted-foreground)];
@@ -152,13 +155,13 @@
       @apply rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-[0.85em];
     }
     a:not(:is(h1, h2, h3, h4) > a) {
-      @apply underline-offset-4 hover:underline text-cyan-300;
+      @apply underline-offset-4 hover:underline text-link;
     }
     > div {
       @apply my-5 overflow-x-auto rounded-lg border border-[var(--color-border)]/70;
     }
     table {
-      @apply w-full border-collapse text-sm leading-relaxed text-zinc-100/90;
+      @apply w-full border-collapse text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90;
     }
     thead {
       @apply bg-[var(--color-card)]/40;

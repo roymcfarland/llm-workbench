@@ -99,7 +99,7 @@ export default async function ApiReferenceSectionPage({ params }: Props) {
                   {position > 0 && <span aria-hidden className="select-none opacity-60">/</span>}
                   {position === breadcrumbs.length - 1
                     ? <span aria-current="page" className="text-[var(--color-foreground)]">{crumb.name}</span>
-                    : <Link href={crumb.path} className="hover:text-cyan-300 hover:underline">{crumb.name}</Link>}
+                    : <Link href={crumb.path} className="hover:text-link hover:underline">{crumb.name}</Link>}
                 </li>
               ))}
             </ol>
@@ -109,21 +109,21 @@ export default async function ApiReferenceSectionPage({ params }: Props) {
             <h1 className="mt-2 font-serif text-balance text-3xl font-semibold tracking-tight md:text-4xl">{section.title}</h1>
             <span aria-hidden="true" className="mt-5 block h-px w-24 bg-gradient-to-r from-cyan-400/70 via-violet-400/40 to-transparent" />
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-muted-foreground)]">{section.description}</p>
-            <Link href="/docs/api" className="mt-6 inline-block font-mono text-xs text-cyan-300 hover:underline">All API symbols</Link>
+            <Link href="/docs/api" className="mt-6 inline-block font-mono text-xs text-link hover:underline">All API symbols</Link>
           </header>
           <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem]">
             <article className="min-w-0 max-w-3xl">
               <div className="api-reference" dangerouslySetInnerHTML={{ __html: html }} />
               <nav aria-label="API sections" className="mt-12 flex flex-wrap justify-between gap-6 border-t border-[var(--color-border)] pt-6 font-mono text-xs">
-                {previous && <Link href={`/docs/api/${previous.slug}`} className="text-cyan-300 hover:underline">← Previous: {previous.title}</Link>}
-                {next && <Link href={`/docs/api/${next.slug}`} className="text-cyan-300 hover:underline">Next: {next.title} →</Link>}
+                {previous && <Link href={`/docs/api/${previous.slug}`} className="text-link hover:underline">← Previous: {previous.title}</Link>}
+                {next && <Link href={`/docs/api/${next.slug}`} className="text-link hover:underline">Next: {next.title} →</Link>}
               </nav>
             </article>
             <aside className="hidden min-w-0 md:block" aria-label="On this page">
               <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-muted-foreground)]">On this page</p>
                 <ol className="mt-3 flex list-none flex-col gap-1 border-l border-[var(--color-border)] pl-4 font-mono text-[11px]">
-                  {symbols.map((symbol) => <li key={symbol.id}><a href={`#${symbol.id}`} className="block break-words py-1 text-[var(--color-muted-foreground)] transition hover:text-cyan-300">{symbol.name}</a></li>)}
+                  {symbols.map((symbol) => <li key={symbol.id}><a href={`#${symbol.id}`} className="block break-words py-1 text-[var(--color-muted-foreground)] transition hover:text-link">{symbol.name}</a></li>)}
                 </ol>
               </div>
             </aside>

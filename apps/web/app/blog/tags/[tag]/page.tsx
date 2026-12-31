@@ -148,7 +148,7 @@ export default async function BlogTagPage({ params }: PageProps) {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[var(--color-muted-foreground)]">
               <li>
-                <Link href="/blog" className="hover:text-cyan-300 hover:underline">
+                <Link href="/blog" className="hover:text-link hover:underline">
                   Blog
                 </Link>
               </li>
@@ -198,7 +198,7 @@ export default async function BlogTagPage({ params }: PageProps) {
                   <h2 className="mt-2 font-serif text-balance text-xl font-semibold tracking-tight md:text-2xl">
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="underline-offset-4 transition group-hover/card:text-cyan-300 hover:underline"
+                      className="underline-offset-4 transition group-hover/card:text-link hover:underline"
                       itemProp="url"
                     >
                       <span itemProp="headline">{post.title}</span>
@@ -216,7 +216,7 @@ export default async function BlogTagPage({ params }: PageProps) {
                         <li key={t}>
                           <Link
                             href={`/blog/tags/${tagSlug(t)}`}
-                            className="rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/60 px-2 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                            className="rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/60 px-2 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
                           >
                             {t}
                           </Link>
@@ -233,14 +233,14 @@ export default async function BlogTagPage({ params }: PageProps) {
             Browse the full{" "}
             <Link
               href="/blog"
-              className="underline-offset-4 hover:text-cyan-300 hover:underline"
+              className="underline-offset-4 hover:text-link hover:underline"
             >
               blog
             </Link>{" "}
             or subscribe to{" "}
             <a
               href="/feed.xml"
-              className="underline-offset-4 hover:text-cyan-300 hover:underline"
+              className="underline-offset-4 hover:text-link hover:underline"
             >
               /feed.xml
             </a>

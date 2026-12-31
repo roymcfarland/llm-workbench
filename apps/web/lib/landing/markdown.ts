@@ -57,7 +57,7 @@ function inline(s: string, compact: boolean): string {
       // A code span, bold or italic inside the URL would put markup in the href; leave it unlinked.
       if (href.includes("\u0000CODE") || href.includes("<")) return _m;
       const safe = /^(https?:\/\/|\/)/.test(href) ? href : "#";
-      return `<a href="${safe}"${presentationClass(compact, "underline-offset-4 hover:underline text-cyan-300")}>${label}</a>`;
+      return `<a href="${safe}"${presentationClass(compact, "underline-offset-4 hover:underline text-link")}>${label}</a>`;
     },
   );
   // restore inline code
@@ -221,7 +221,7 @@ export function renderMarkdownWithHeadings(
         i += 1;
       }
       out.push(
-        `<ul${presentationClass(compact, "my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-100/90")}>${buf.join("")}</ul>`,
+        `<ul${presentationClass(compact, "my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90")}>${buf.join("")}</ul>`,
       );
       continue;
     }
@@ -282,7 +282,7 @@ export function renderMarkdownWithHeadings(
         )
         .join("");
       out.push(
-        `<div${presentationClass(compact, "my-5 overflow-x-auto rounded-lg border border-[var(--color-border)]/70")}><table${presentationClass(compact, "w-full border-collapse text-sm leading-relaxed text-zinc-100/90")}><thead${presentationClass(compact, "bg-[var(--color-card)]/40")}><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`,
+        `<div${presentationClass(compact, "my-5 overflow-x-auto rounded-lg border border-[var(--color-border)]/70")}><table${presentationClass(compact, "w-full border-collapse text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90")}><thead${presentationClass(compact, "bg-[var(--color-card)]/40")}><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`,
       );
       continue;
     }
@@ -310,7 +310,7 @@ export function renderMarkdownWithHeadings(
       i += 1;
     }
     out.push(
-      `<p${presentationClass(compact, "my-3 text-sm leading-relaxed text-zinc-100/90")}>${inline(buf.join(" "), compact)}</p>`,
+      `<p${presentationClass(compact, "my-3 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90")}>${inline(buf.join(" "), compact)}</p>`,
     );
   }
   return { html: out.join("\n"), headings };
