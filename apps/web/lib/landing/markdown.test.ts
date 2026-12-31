@@ -52,6 +52,23 @@ describe("renderMarkdown", () => {
     expect(html).toContain("<li>two</li></ul>");
   });
 
+  it("renders numbered lists, with wrapped items and a later start", () => {
+    const html = renderMarkdown(
+      ["Intro:", "1. **one** wraps", "   onto a line", "2. two", "", "Text.", "", "3. three"].join("\n"),
+    );
+    expect(html).toContain(">Intro:</p>");
+    expect(html).toMatch(
+      /<ol class="[^"]*list-decimal[^"]*"><li><strong>one<\/strong> wraps onto a line<\/li><li>two<\/li><\/ol>/,
+    );
+    expect(html).toMatch(/<ol start="3"[^>]*><li>three<\/li><\/ol>/);
+  });
+
+  it("does not start a numbered list from a decimal or a wrapped year", () => {
+    const html = renderMarkdown(["1.5 times as many as in", "2026. Then it stopped."].join("\n"));
+    expect(html).not.toContain("<ol");
+    expect(html).toContain("1.5 times as many as in 2026. Then it stopped.");
+  });
+
   it("renders GFM-style pipe tables", () => {
     const html = renderMarkdown(
       [
@@ -273,6 +290,9 @@ describe("compact markdown", () => {
     "",
     "- first `code`",
     "- second [link](/docs)",
+    "",
+    "1. numbered `code`",
+    "2. numbered **bold**",
     "",
     "> Quote with *emphasis*",
     "> and `code`.",
