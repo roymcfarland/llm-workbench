@@ -302,6 +302,25 @@ test.describe("Home hero", () => {
       .toEqual([]);
   });
 
+  test("home stays up when WebGL is unavailable", async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+        configurable: true,
+        value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+          if (type.startsWith("webgl")) return null;
+          return Reflect.apply(original, this, [type, ...rest]);
+        },
+      });
+    });
+    await page.goto("/");
+    // Only the 2D background puts aria-hidden on the canvas itself, so this waits
+    // for the fallback, after the 3D scene has tried to start and failed.
+    await expect(page.locator('canvas[aria-hidden="true"]')).toBeVisible();
+    await expect(page.locator("#hero-heading")).toBeVisible();
+    await expect(page.getByText("Something went wrong")).toHaveCount(0);
+  });
+
   test("home loads no React Flow script", async ({ page }) => {
     const scripts: Promise<{ url: string; body: string }>[] = [];
     page.on("response", (response) => {
