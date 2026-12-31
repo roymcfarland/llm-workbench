@@ -49,8 +49,8 @@ export default async function DemoRunPage({ searchParams }: DemoRunPageProps) {
     <div className="mx-auto w-full max-w-6xl px-6 py-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">
         <div>
-          <strong className="font-semibold text-amber-200">Public demo</strong>
-          <span className="ml-2 text-amber-100/90">
+          <strong className="font-semibold text-amber-900 dark:text-amber-200">Public demo</strong>
+          <span className="ml-2 text-amber-900 dark:text-amber-100/90">
             no auth, no persistence — refresh to regenerate.
           </span>
         </div>

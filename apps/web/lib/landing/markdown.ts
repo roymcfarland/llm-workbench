@@ -213,12 +213,18 @@ export function renderMarkdownWithHeadings(
       i += 1;
       continue;
     }
-    // unordered list (consecutive `- ` lines)
+    // unordered list (consecutive `- ` lines, each with its indented
+    // continuation lines; nested lists are not supported)
     if (/^- /.test(line)) {
       const buf: string[] = [];
       while (i < lines.length && /^- /.test(lines[i]!)) {
-        buf.push(`<li>${inline(lines[i]!.replace(/^- /, ""), compact)}</li>`);
+        const item = [lines[i]!.replace(/^- /, "")];
         i += 1;
+        while (i < lines.length && /^\s+(?![-*+] |\d+\. )\S/.test(lines[i]!)) {
+          item.push(lines[i]!.trim());
+          i += 1;
+        }
+        buf.push(`<li>${inline(item.join(" "), compact)}</li>`);
       }
       out.push(
         `<ul${presentationClass(compact, "my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90")}>${buf.join("")}</ul>`,

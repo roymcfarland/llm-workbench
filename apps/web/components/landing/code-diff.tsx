@@ -116,9 +116,9 @@ export function CodeDiff() {
             trace events emitted by the line above
           </div>
           {activeHint ? (
-            <ul className="flex min-h-[4.75rem] flex-col gap-1 text-zinc-100">
+            <ul className="flex min-h-[4.75rem] flex-col gap-1">
               {activeHint.events.map((e, i) => (
-                <li key={i} className="text-emerald-300">
+                <li key={i} className="text-emerald-800 dark:text-emerald-300">
                   → {e}
                 </li>
               ))}
@@ -162,7 +162,7 @@ function CodeBlock({
       className={`overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background)]/60 ${ringCls}`}
     >
       <figcaption className="flex items-baseline justify-between border-b border-[var(--color-border)] px-4 py-2 text-xs">
-        <span className="font-medium text-zinc-100">{title}</span>
+        <span className="font-medium text-zinc-800 dark:text-zinc-100">{title}</span>
         <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-muted-foreground)]">
           {subtitle}
         </span>
