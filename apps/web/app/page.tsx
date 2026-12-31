@@ -75,15 +75,15 @@ export default async function LandingPage() {
         <div className="relative flex min-h-[min(100dvh,56rem)] items-center">
           <div
             aria-hidden="true"
-            className="landing-mesh pointer-events-none absolute inset-0 -z-20 hidden opacity-40 dark:block"
+            className="landing-mesh pointer-events-none absolute inset-0 -z-20 hidden opacity-40 dark:block [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[var(--color-background)]/60 via-[var(--color-background)]/60 to-[var(--color-background)]/60 dark:from-[var(--color-background)]/45 dark:via-[var(--color-background)]/10 dark:to-[var(--color-background)]/50"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[var(--color-background)]/70 via-[var(--color-background)]/70 to-[var(--color-background)]/70 dark:from-[var(--color-background)]/45 dark:via-[var(--color-background)]/10 dark:to-[var(--color-background)]/60"
           />
           <div
             aria-hidden="true"
-            className="noise-grain pointer-events-none absolute inset-0 -z-10 opacity-[0.035] dark:opacity-[0.06]"
+            className="noise-grain pointer-events-none absolute inset-0 -z-10 opacity-[0.035] dark:opacity-[0.06] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
           />
 
           <section
