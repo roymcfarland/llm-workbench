@@ -179,6 +179,15 @@
   .font-serif {
     font-family: var(--font-serif);
   }
+  /* Keeps text readable over the site background. At these strengths muted text
+   * stays at or above 4.5:1 wherever the field's glow drifts; body text is far
+   * higher. The home hero's gradient ends at the same values. */
+  .page-veil {
+    background-color: color-mix(in oklab, var(--color-background) 60%, transparent);
+  }
+  .dark .page-veil {
+    background-color: color-mix(in oklab, var(--color-background) 50%, transparent);
+  }
   .landing-mesh {
     background:
       radial-gradient(

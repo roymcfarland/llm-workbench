@@ -8,7 +8,6 @@ import { WORKBENCH_PROTOCOL_VERSION } from "@llm-workbench/runtime";
 
 import { Button } from "@/components/ui/button";
 import { CodeDiff } from "@/components/landing/code-diff";
-import { HeroAtmosphereSlot } from "@/components/landing/hero-atmosphere-slot";
 import { HeroWorkflow } from "@/components/landing/hero-workflow";
 import { LandingFinalCta } from "@/components/landing/landing-final-cta";
 import { LandingHorizon } from "@/components/landing/landing-horizon";
@@ -74,16 +73,13 @@ export default async function LandingPage() {
 
       <div className="relative isolate overflow-hidden">
         <div className="relative flex min-h-[min(100dvh,56rem)] items-center">
-          <div className="absolute inset-0 -z-30 pointer-events-none">
-            <HeroAtmosphereSlot className="h-full min-h-[min(100dvh,56rem)] w-full" />
-          </div>
           <div
             aria-hidden="true"
-            className="landing-mesh pointer-events-none absolute inset-0 -z-20 opacity-[0.55] mix-blend-screen dark:opacity-40 dark:mix-blend-normal"
+            className="landing-mesh pointer-events-none absolute inset-0 -z-20 hidden opacity-40 dark:block"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[var(--color-background)]/45 via-[var(--color-background)]/10 to-[var(--color-background)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[var(--color-background)]/60 via-[var(--color-background)]/60 to-[var(--color-background)]/60 dark:from-[var(--color-background)]/45 dark:via-[var(--color-background)]/10 dark:to-[var(--color-background)]/50"
           />
           <div
             aria-hidden="true"
@@ -186,52 +182,54 @@ export default async function LandingPage() {
           </section>
         </div>
 
-        <SectionReveal>
-          <OrbitFeatures />
-        </SectionReveal>
-        <SectionReveal>
-          <TelemetryRain />
-        </SectionReveal>
-        <SectionReveal>
-          <LandingHorizon />
-        </SectionReveal>
+        <div className="page-veil">
+          <SectionReveal>
+            <OrbitFeatures />
+          </SectionReveal>
+          <SectionReveal>
+            <TelemetryRain />
+          </SectionReveal>
+          <SectionReveal>
+            <LandingHorizon />
+          </SectionReveal>
 
-        <SectionReveal>
-          <section
-            aria-labelledby="diff-heading"
-            className="mx-auto w-full max-w-6xl px-6 pb-8 pt-4 md:pt-8"
-          >
-            <div className="mb-8 flex flex-col gap-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
-              one import changes
-            </p>
-            <h2
-              id="diff-heading"
-              className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl"
+          <SectionReveal>
+            <section
+              aria-labelledby="diff-heading"
+              className="mx-auto w-full max-w-6xl px-6 pb-8 pt-4 md:pt-8"
             >
-              What you write changes by one import.
-            </h2>
-            <p className="max-w-2xl text-sm text-[var(--color-muted-foreground)]">
-              Drop in{" "}
-              <code className="rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-xs">
-                tracedGenerateText
-              </code>{" "}
-              from{" "}
-              <code className="rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-xs">
-                @llm-workbench/ai-sdk
-              </code>{" "}
-              and every call becomes a structured trace event, persisted into
-              the run bundle, gated by your workflow policy. Click any line on
-              the right to preview the events.
-            </p>
-          </div>
-          <CodeDiff />
-          </section>
-        </SectionReveal>
+              <div className="mb-8 flex flex-col gap-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
+                one import changes
+              </p>
+              <h2
+                id="diff-heading"
+                className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                What you write changes by one import.
+              </h2>
+              <p className="max-w-2xl text-sm text-[var(--color-muted-foreground)]">
+                Drop in{" "}
+                <code className="rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-xs">
+                  tracedGenerateText
+                </code>{" "}
+                from{" "}
+                <code className="rounded bg-[var(--color-muted)]/40 px-1 py-0.5 font-mono text-xs">
+                  @llm-workbench/ai-sdk
+                </code>{" "}
+                and every call becomes a structured trace event, persisted into
+                the run bundle, gated by your workflow policy. Click any line on
+                the right to preview the events.
+              </p>
+            </div>
+            <CodeDiff />
+            </section>
+          </SectionReveal>
 
-        <SectionReveal>
-          <LandingFinalCta runsCount={runsCount} />
-        </SectionReveal>
+          <SectionReveal>
+            <LandingFinalCta runsCount={runsCount} />
+          </SectionReveal>
+        </div>
       </div>
     </>
   );

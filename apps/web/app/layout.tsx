@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SiteBackground } from "@/components/site-background";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/landing/site-footer";
 
@@ -175,7 +176,8 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${outfit.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
     >
-      <body className="min-h-screen overflow-x-clip antialiased">
+      {/* isolate: the site background sits at a negative z-index, above the body colour. */}
+      <body className="isolate min-h-screen overflow-x-clip antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
@@ -197,6 +199,7 @@ export default async function RootLayout({
           enableSystem
           nonce={nonce}
         >
+          <SiteBackground />
           <TooltipProvider delayDuration={150}>
             <SiteHeader />
             <main id="main-content" className="min-h-[calc(100vh-3.5rem)]">

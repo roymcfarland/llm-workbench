@@ -48,6 +48,11 @@ class HeroSceneBoundary extends Component<
   }
 }
 
+/**
+ * Parked: no page imports this. `SiteBackground` shows the 2D field on every page
+ * (see the owner decision in ROADMAP.md). Rendering this slot in the home hero
+ * brings the 3D scene back.
+ */
 type HeroAtmosphereSlotProps = {
   className?: string;
 };

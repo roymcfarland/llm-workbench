@@ -40,12 +40,16 @@ export function CosmosField({ className }: { className?: string }) {
     const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onReduce = () => {
       reduced = mqReduce.matches;
+      cancelAnimationFrame(raf);
+      if (reduced) paintStatic();
+      else raf = requestAnimationFrame(draw);
     };
     mqReduce.addEventListener("change", onReduce);
 
     const root = document.documentElement;
     const moTheme = new MutationObserver(() => {
       dark = root.classList.contains("dark");
+      if (reduced) paintStatic();
     });
     moTheme.observe(root, { attributes: true, attributeFilter: ["class"] });
 
@@ -90,7 +94,7 @@ export function CosmosField({ className }: { className?: string }) {
       ];
       for (const b of blobs) {
         const grd = ctx.createRadialGradient(b.ox * w, b.oy * h, 0, b.ox * w, b.oy * h, w * 0.42);
-        grd.addColorStop(0, `hsla(${b.hue}, 78%, 58%, ${dark ? 0.09 : 0.11})`);
+        grd.addColorStop(0, `hsla(${b.hue}, 78%, 58%, ${dark ? 0.09 : 0.08})`);
         grd.addColorStop(1, "transparent");
         ctx.fillStyle = grd;
         ctx.fillRect(0, 0, w, h);
@@ -115,7 +119,7 @@ export function CosmosField({ className }: { className?: string }) {
       ];
       for (const b of blobs) {
         const grd = ctx.createRadialGradient(b.ox * w, b.oy * h, 0, b.ox * w, b.oy * h, w * 0.52);
-        grd.addColorStop(0, `hsla(${b.hue}, ${dark ? 82 : 70}%, ${dark ? 58 : 45}%, ${dark ? 0.11 : 0.08})`);
+        grd.addColorStop(0, `hsla(${b.hue}, ${dark ? 82 : 70}%, ${dark ? 58 : 45}%, ${dark ? 0.11 : 0.03})`);
         grd.addColorStop(1, "transparent");
         ctx.fillStyle = grd;
         ctx.fillRect(0, 0, w, h);

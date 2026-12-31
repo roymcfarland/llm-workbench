@@ -44,9 +44,12 @@ No loaded home-page script contains React Flow. The shared UI package remains
 in use by the playground and run pages. All six new-build Lighthouse runs
 recorded zero layout shift.
 
-**Owner decision:** keep the 3D stars, glowing rings, their loading and their
-look unchanged. The three.js background is not a remaining approved removal
-or deferral target. Any future visual tradeoff needs a separate product decision.
+**Owner decision (2026-12-31):** the moving 2D field (`CosmosField`, rendered by
+`SiteBackground` in the root layout) is the background of every page, for every
+visitor. It replaces the 3D stars and glowing rings on `/`, and supersedes the
+earlier decision to keep them. The 3D scene (`hero-atmosphere.tsx`, its slot and
+the three.js packages) stays in the repository, but no page imports it. Deleting
+it, or bringing it back, needs a separate product decision.
 
 ### Search indexing
 Sitemap hygiene shipped and the sitemap has been resubmitted. Blog topic pages
@@ -79,7 +82,8 @@ decision is not re-litigated each time Dependabot reopens them:
   6.0.x patches eligible. Remove it when `typescript-eslint` supports TypeScript
   6.1+/7 and the script no longer writes `baseUrl`.
 - **three.js 0.188 and newer.** Stable `postprocessing` caps three.js below
-  0.188; newer versions install a second copy on the home page. The
+  0.188; newer versions install a second copy. No page loads three.js today, but
+  the parked 3D scene still depends on it. The
   `three >=0.188.0` ignore in `.github/dependabot.yml` holds these updates.
   Remove or raise it when `npm view postprocessing@latest peerDependencies.three`
   allows 0.188 or later.

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 import { API_REFERENCE_SECTIONS } from "../lib/landing/api-reference-sections";
 
@@ -280,48 +280,7 @@ test.describe("Home hero", () => {
     });
   }
 
-  test("home loads three.js without multiple instances", async ({ page }) => {
-    const messages: string[] = [];
-    const scripts: Promise<string>[] = [];
-    page.on("console", (message) => messages.push(message.text()));
-    page.on("response", (response) => {
-      if (response.request().resourceType() === "script" && response.ok()) {
-        scripts.push(response.text());
-      }
-    });
-
-    await page.goto("/");
-    // The dynamic hero imports three.js even when WebGL cannot create a canvas.
-    await expect.poll(async () => (await Promise.all(scripts)).some((body) =>
-      body.includes("Multiple instances of Three.js"),
-    )).toBe(true);
-    // Its import-time marker proves the loaded code actually ran.
-    await page.waitForFunction(() => "__THREE__" in window);
-    await page.waitForLoadState("networkidle");
-    expect(messages.filter((message) => message.includes("Multiple instances of Three.js")))
-      .toEqual([]);
-  });
-
-  test("home stays up when WebGL is unavailable", async ({ page }) => {
-    await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext;
-      Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
-        configurable: true,
-        value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-          if (type.startsWith("webgl")) return null;
-          return Reflect.apply(original, this, [type, ...rest]);
-        },
-      });
-    });
-    await page.goto("/");
-    // Only the 2D background puts aria-hidden on the canvas itself, so this waits
-    // for the fallback, after the 3D scene has tried to start and failed.
-    await expect(page.locator('canvas[aria-hidden="true"]')).toBeVisible();
-    await expect(page.locator("#hero-heading")).toBeVisible();
-    await expect(page.getByText("Something went wrong")).toHaveCount(0);
-  });
-
-  test("home loads no React Flow script", async ({ page }) => {
+  test("home loads no React Flow or three.js script", async ({ page }) => {
     const scripts: Promise<{ url: string; body: string }>[] = [];
     page.on("response", (response) => {
       if (response.request().resourceType() === "script" && response.ok()) {
@@ -334,7 +293,9 @@ test.describe("Home hero", () => {
     expect(loaded.length).toBeGreaterThan(0);
     for (const script of loaded) {
       expect(script.body, script.url).not.toContain("react-flow__");
+      expect(script.body, script.url).not.toContain("Multiple instances of Three.js");
     }
+    expect(await page.evaluate(() => "__THREE__" in window)).toBe(false);
   });
 
   test("reduced motion disables workflow highlights", async ({ page }) => {
@@ -348,5 +309,58 @@ test.describe("Home hero", () => {
     for (const row of await page.locator(".hero-trace").all()) {
       await expect(row).toHaveCSS("animation-name", "none");
     }
+  });
+});
+
+test.describe("Site background", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addCookies([
+      {
+        name: "__clerk_db_jwt",
+        value: "e2e-dev-browser",
+        domain: "localhost",
+        path: "/",
+        sameSite: "Lax",
+      },
+    ]);
+  });
+
+  const CANVAS = "[data-site-background] canvas";
+  const snapshot = (page: Page) =>
+    page.locator(CANVAS).evaluate((el) => (el as HTMLCanvasElement).toDataURL());
+
+  for (const path of ["/", "/blog", "/blog/anatomy-of-a-run-bundle", "/faq", "/docs/protocol", "/runs/demo"]) {
+    test(`moves behind the content of ${path}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto(path);
+      const canvas = page.locator(CANVAS);
+      await expect(canvas).toHaveCount(1);
+      const box = await canvas.boundingBox();
+      const viewport = page.viewportSize()!;
+      expect(box!.width).toBeGreaterThanOrEqual(viewport.width - 20);
+      expect(box!.height).toBeGreaterThanOrEqual(viewport.height);
+      const first = await snapshot(page);
+      await expect.poll(() => snapshot(page)).not.toBe(first);
+      // The canvas must never sit on top of the page.
+      await expect(page.locator("[data-site-background]")).toHaveCSS("pointer-events", "none");
+      await expect(page.locator("[data-site-background]")).toHaveCSS("z-index", "-10");
+      await expect(page.locator("body")).toHaveCSS("isolation", "isolate");
+    });
+  }
+
+  test("reduced motion keeps it still, and a theme switch repaints it", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/faq");
+    await page.waitForLoadState("networkidle");
+    const dark = await snapshot(page);
+    await page.waitForTimeout(400);
+    expect(await snapshot(page)).toBe(dark);
+
+    await page.getByRole("button", { name: "Toggle theme" }).locator("visible=true").click();
+    await expect(page.locator("html")).toHaveClass(/light/);
+    await expect.poll(() => snapshot(page)).not.toBe(dark);
+    const light = await snapshot(page);
+    await page.waitForTimeout(400);
+    expect(await snapshot(page)).toBe(light);
   });
 });

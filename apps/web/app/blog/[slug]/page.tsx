@@ -181,10 +181,6 @@ export default async function BlogPostPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <div className="relative isolate">
-        <div
-          aria-hidden="true"
-          className="landing-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[24rem] opacity-40 mix-blend-screen"
-        />
         <article className="mx-auto w-full max-w-3xl px-6 py-14 md:pb-24 md:pt-14">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[var(--color-muted-foreground)]">

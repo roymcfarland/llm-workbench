@@ -92,10 +92,6 @@ export default async function ArchitectureDocsPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <div className="relative isolate">
-        <div
-          aria-hidden="true"
-          className="landing-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[24rem] opacity-50 mix-blend-screen"
-        />
         <div className="mx-auto w-full max-w-6xl px-6 py-14 md:pb-24 md:pt-16">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[var(--color-muted-foreground)]">

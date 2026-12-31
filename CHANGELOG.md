@@ -157,6 +157,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Changed
 
+- The moving 2D background now sits behind every page for every visitor, and replaces the 3D stars and rings on the home page. It is one canvas in the root layout, veiled so muted text keeps at least 4.5:1 contrast, hidden in print, and still under reduced motion. It now also repaints on a theme switch under reduced motion. The home page no longer loads three.js; the 3D scene and its packages stay in the repository, unused. (#352)
+
 - **Updated development-only `audit-ci` from 7.1.0 to 8.1.0.** This major
   tooling update leaves the audit gate's high/critical threshold and allowlist
   unchanged. (#344)

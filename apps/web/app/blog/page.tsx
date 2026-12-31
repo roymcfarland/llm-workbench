@@ -123,10 +123,6 @@ export default async function BlogIndexPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListJsonLd) }}
       />
       <div className="relative isolate">
-        <div
-          aria-hidden="true"
-          className="landing-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] opacity-50 mix-blend-screen"
-        />
         <div className="mx-auto max-w-3xl px-6 pb-20 pt-12 md:pt-16">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-border)] pb-8">
             <div>
