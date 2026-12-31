@@ -13,10 +13,6 @@ export const metadata: Metadata = {
 export default function NotFoundPage() {
   return (
     <div className="relative isolate">
-      <div
-        aria-hidden="true"
-        className="landing-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[24rem] opacity-60 mix-blend-screen"
-      />
       <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-xl flex-col items-center justify-center gap-6 px-6 py-24 text-center">
         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-muted-foreground)]">
           404 · Not found

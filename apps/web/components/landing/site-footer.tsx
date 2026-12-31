@@ -22,7 +22,7 @@ export async function SiteFooter() {
   const userId = await getSessionUserId();
 
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-background)]/60">
+    <footer className="page-veil border-t border-[var(--color-border)]">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-12 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <section>
           <h2 className="text-sm font-semibold tracking-tight">{SITE_NAME}</h2>

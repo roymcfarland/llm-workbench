@@ -89,10 +89,6 @@ export default function FAQPage() {
       />
 
       <div className="relative isolate">
-        <div
-          aria-hidden="true"
-          className="landing-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[22rem] opacity-40 mix-blend-screen"
-        />
         <section className="mx-auto w-full max-w-3xl px-6 py-14 md:pb-24 md:pt-16">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-muted-foreground)]">
             LLM Workbench
