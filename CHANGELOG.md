@@ -529,6 +529,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Fixed
 
+- Numbered lists in blog posts and docs show as lists. Ten of them, in six blog posts, ran together as one paragraph each. (#355)
+
 - List items that wrap onto indented lines stay in one piece in the docs and API reference, instead of breaking off into a separate paragraph. (#354)
 
 - The home page's code samples, their trace events and the demo run's notice are readable in the light theme. The dark theme looks the same as before. (#354)

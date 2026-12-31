@@ -143,7 +143,13 @@
       @apply my-3 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90;
     }
     ul {
-      @apply my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90;
+      @apply list-disc;
+    }
+    ol {
+      @apply list-decimal;
+    }
+    :is(ul, ol) {
+      @apply my-4 ml-6 space-y-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90;
     }
     blockquote {
       @apply my-5 rounded-r-lg border-l-2 border-cyan-400/50 bg-[var(--color-card)]/40 px-4 py-3 text-sm italic leading-relaxed text-[var(--color-muted-foreground)];
