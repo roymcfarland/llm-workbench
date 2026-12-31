@@ -784,6 +784,16 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Security
 
+- **Cleared new `minimatch` and `js-yaml` advisories.** The three scoped
+  `minimatch` overrides move from `^11.0.5` to `^11.0.31` and the ESLint copies
+  from 11.0.21 to 11.0.31, clearing moderate `GHSA-p9q2-3w37-w9wr` and
+  `GHSA-69rp-mmxg-f33g` in development tooling. `brace-expansion` moves 5.0.12 →
+  5.1.6 (override `^5.0.8` → `^5.1.6`), the version `minimatch` 11.0.31 asks for.
+  Lockfile-only, `js-yaml` 4.3.2 → 4.3.3 and 3.15.2 → 3.15.3 clear high-severity
+  `GHSA-2xrw-5p2q-h55j`, which had turned the audit gate red; the web app reads
+  its own blog posts through the 3.x copy under `gray-matter`. The TypeDoc
+  `minimatch` 10.x chain remains as documented in `audit-ci.jsonc`. (#349)
+
 - **Patched development-only `minimatch` and `semver` copies.** Lockfile-only:
   `minimatch` 11.0.9 → 11.0.21 under `@eslint/config-array` and
   11.0.10 → 11.0.21 under `eslint` clear low-severity

@@ -117,7 +117,7 @@ Not scheduled, but recorded so the reasoning is not lost:
   `^0.35.5` requirement. Whether to retain or remove these overrides
   remains an open decision, not a tidy-up.
 - **ESLint compatibility pins.** PR #293 replaced the global `minimatch`
-  override with `minimatch@^11.0.5` overrides scoped to
+  override with `minimatch` 11 overrides (floor now `^11.0.31`) scoped to
   `@typescript-eslint/typescript-estree`, `@eslint/config-array` and `eslint`
   (#293 also added a `glob@^14.0.4` override scoped to `@sentry/bundler-plugins`;
   it was removed together with the Sentry integration in #297).
