@@ -792,7 +792,7 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
   Lockfile-only, `js-yaml` 4.3.2 → 4.3.3 and 3.15.2 → 3.15.3 clear high-severity
   `GHSA-2xrw-5p2q-h55j`, which had turned the audit gate red; the web app reads
   its own blog posts through the 3.x copy under `gray-matter`. The TypeDoc
-  `minimatch` 10.x chain remains as documented in `audit-ci.jsonc`. (#TBD)
+  `minimatch` 10.x chain remains as documented in `audit-ci.jsonc`. (#349)
 
 - **Patched development-only `minimatch` and `semver` copies.** Lockfile-only:
   `minimatch` 11.0.9 → 11.0.21 under `@eslint/config-array` and
