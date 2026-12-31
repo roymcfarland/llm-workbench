@@ -96,7 +96,7 @@ export default async function ArchitectureDocsPage() {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[var(--color-muted-foreground)]">
               <li>
-                <Link href="/" className="hover:text-cyan-300 hover:underline">
+                <Link href="/" className="hover:text-link hover:underline">
                   Home
                 </Link>
               </li>
@@ -133,13 +133,13 @@ export default async function ArchitectureDocsPage() {
             <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
               <a
                 href="/docs/getting-started"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
               >
                 Getting started
               </a>
               <a
                 href="/docs/protocol"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
               >
                 Protocol reference
               </a>
@@ -147,7 +147,7 @@ export default async function ArchitectureDocsPage() {
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
               >
                 Source on GitHub
               </a>
@@ -175,7 +175,7 @@ export default async function ArchitectureDocsPage() {
                       <li key={h.id}>
                         <a
                           href={`#${h.id}`}
-                          className="block py-1 text-[var(--color-muted-foreground)] transition hover:text-cyan-300"
+                          className="block py-1 text-[var(--color-muted-foreground)] transition hover:text-link"
                         >
                           {h.text}
                         </a>

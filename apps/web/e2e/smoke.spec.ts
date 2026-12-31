@@ -364,3 +364,57 @@ test.describe("Site background", () => {
     expect(await snapshot(page)).toBe(light);
   });
 });
+
+test.describe("Light theme text", () => {
+  // Reading pages render text through the blog and docs markdown, or through the
+  // compact `.api-reference` styles.
+  for (const path of [
+    "/blog/anatomy-of-a-run-bundle",
+    "/docs/protocol",
+    "/docs/getting-started",
+    `/docs/api/${API_REFERENCE_SECTIONS[0]!.slug}`,
+  ]) {
+    test(`text and links are readable on ${path}`, async ({ context, page }) => {
+      await context.addCookies([
+        {
+          name: "__clerk_db_jwt",
+          value: "e2e-dev-browser",
+          domain: "localhost",
+          path: "/",
+          sameSite: "Lax",
+        },
+      ]);
+      await page.addInitScript(() => localStorage.setItem("theme", "light"));
+      await page.goto(path);
+      await expect(page.locator("html")).toHaveClass(/light/);
+
+      const { checked, faint } = await page.locator("article").first().evaluate((article) => {
+        const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+        // Paint the text color over white: this resolves oklch() and alpha to sRGB.
+        const contrastOnWhite = (color: string) => {
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, 1, 1);
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => {
+            const c = v / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
+        };
+        const nodes = [...article.querySelectorAll("p, li, a, td, code")];
+        return {
+          checked: nodes.length,
+          faint: nodes
+            .map((node) => ({
+              ratio: contrastOnWhite(getComputedStyle(node).color),
+              text: `${node.tagName}: ${node.textContent?.trim().slice(0, 40)}`,
+            }))
+            .filter(({ ratio }) => ratio < 4.5),
+        };
+      });
+      expect(checked).toBeGreaterThan(10);
+      expect(faint).toEqual([]);
+    });
+  }
+});

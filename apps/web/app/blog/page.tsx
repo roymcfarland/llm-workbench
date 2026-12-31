@@ -160,7 +160,7 @@ export default async function BlogIndexPage() {
                   <li key={t.slug}>
                     <Link
                       href={`/blog/tags/${t.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-2.5 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-2.5 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
                     >
                       {t.tag}
                       <span className="opacity-60">{t.count}</span>
@@ -190,7 +190,7 @@ export default async function BlogIndexPage() {
                 <meta itemProp="dateModified" content={featured.updated} />
               ) : null}
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-muted-foreground)]">
-                <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 text-cyan-300">
+                <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 text-link">
                   Latest
                 </span>{" "}
                 <time dateTime={featured.date}>
@@ -201,7 +201,7 @@ export default async function BlogIndexPage() {
               <h2 className="mt-4 font-serif text-balance text-2xl font-semibold tracking-tight md:text-3xl">
                 <Link
                   href={`/blog/${featured.slug}`}
-                  className="underline-offset-4 transition hover:text-cyan-300 hover:underline"
+                  className="underline-offset-4 transition hover:text-link hover:underline"
                   itemProp="url"
                 >
                   <span itemProp="headline">{featured.title}</span>
@@ -219,7 +219,7 @@ export default async function BlogIndexPage() {
                     <li key={tag}>
                       <Link
                         href={`/blog/tags/${tagSlug(tag)}`}
-                        className="rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/60 px-2 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                        className="rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/60 px-2 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
                       >
                         {tag}
                       </Link>
@@ -227,7 +227,7 @@ export default async function BlogIndexPage() {
                   ))}
                 </ul>
               ) : null}
-              <div className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300">
+              <div className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-link">
                 <Link
                   href={`/blog/${featured.slug}`}
                   className="underline-offset-4 transition hover:underline"
@@ -268,7 +268,7 @@ export default async function BlogIndexPage() {
                     <h2 className="mt-2 font-serif text-balance text-xl font-semibold tracking-tight md:text-2xl">
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="underline-offset-4 transition group-hover/card:text-cyan-300 hover:underline"
+                        className="underline-offset-4 transition group-hover/card:text-link hover:underline"
                         itemProp="url"
                       >
                         <span itemProp="headline">{post.title}</span>
@@ -286,7 +286,7 @@ export default async function BlogIndexPage() {
                           <li key={tag}>
                             <Link
                               href={`/blog/tags/${tagSlug(tag)}`}
-                              className="rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/60 px-2 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                              className="rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/60 px-2 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
                             >
                               {tag}
                             </Link>

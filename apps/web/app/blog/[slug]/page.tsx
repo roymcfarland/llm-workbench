@@ -185,7 +185,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[var(--color-muted-foreground)]">
               <li>
-                <Link href="/blog" className="hover:text-cyan-300 hover:underline">
+                <Link href="/blog" className="hover:text-link hover:underline">
                   Blog
                 </Link>
               </li>
@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           <header className="mt-8 border-b border-[var(--color-border)] pb-10">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--color-muted-foreground)]">
-              <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-cyan-300">
+              <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-link">
                 {articleSection}
               </span>
               <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
@@ -246,7 +246,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <li key={tag}>
                     <Link
                       href={`/blog/tags/${tagSlug(tag)}`}
-                      className="rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-2.5 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                      className="rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-2.5 py-0.5 font-mono text-[10px] text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
                     >
                       {tag}
                     </Link>
@@ -290,7 +290,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
                         <time dateTime={p.date}>{formatBlogDate(p.date)}</time>
                       </p>
-                      <h3 className="mt-1 font-serif text-lg font-semibold tracking-tight underline-offset-4 transition group-hover/related:text-cyan-300 group-hover/related:underline">
+                      <h3 className="mt-1 font-serif text-lg font-semibold tracking-tight underline-offset-4 transition group-hover/related:text-link group-hover/related:underline">
                         {p.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
@@ -304,14 +304,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                 Browse the full{" "}
                 <Link
                   href="/blog"
-                  className="underline-offset-4 hover:text-cyan-300 hover:underline"
+                  className="underline-offset-4 hover:text-link hover:underline"
                 >
                   blog
                 </Link>{" "}
                 or subscribe to{" "}
                 <a
                   href="/feed.xml"
-                  className="underline-offset-4 hover:text-cyan-300 hover:underline"
+                  className="underline-offset-4 hover:text-link hover:underline"
                 >
                   /feed.xml
                 </a>

@@ -104,7 +104,7 @@ export default async function ApiReferenceDocsPage() {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[var(--color-muted-foreground)]">
               <li>
-                <Link href="/" className="hover:text-cyan-300 hover:underline">
+                <Link href="/" className="hover:text-link hover:underline">
                   Home
                 </Link>
               </li>
@@ -140,19 +140,19 @@ export default async function ApiReferenceDocsPage() {
             <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
               <a
                 href="/docs/getting-started"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
               >
                 Getting started
               </a>
               <a
                 href="/docs/architecture"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
               >
                 Architecture
               </a>
               <a
                 href="/docs/protocol"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
               >
                 Protocol reference
               </a>
@@ -160,7 +160,7 @@ export default async function ApiReferenceDocsPage() {
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)]/60 px-3 py-1 text-[var(--color-muted-foreground)] transition hover:border-cyan-400/40 hover:text-link"
               >
                 Source on GitHub
               </a>
@@ -177,13 +177,13 @@ export default async function ApiReferenceDocsPage() {
                   {reference.sections.map(({ section, markdown, symbols }) => (
                     <div key={section.slug} className="mt-6">
                       <h3 className="font-serif text-lg font-semibold">
-                        <Link href={`/docs/api/${section.slug}`} className="text-cyan-300 hover:underline">{section.title}</Link>
+                        <Link href={`/docs/api/${section.slug}`} className="text-link hover:underline">{section.title}</Link>
                       </h3>
                       <p className="mt-2 text-sm text-[var(--color-muted-foreground)]">{section.description}</p>
                       <ul className="mt-3 grid gap-x-6 gap-y-2 font-mono text-xs sm:grid-cols-2">
                         {symbols.map((symbol) => (
                           <li key={symbol.id} id={symbol.id} className="scroll-mt-20 break-words">
-                            <Link href={`/docs/api/${section.slug}#${symbol.id}`} className="text-cyan-300 hover:underline">{symbol.name}</Link>
+                            <Link href={`/docs/api/${section.slug}#${symbol.id}`} className="text-link hover:underline">{symbol.name}</Link>
                           </li>
                         ))}
                       </ul>
@@ -204,7 +204,7 @@ export default async function ApiReferenceDocsPage() {
                     <li key={reference.name}>
                       <a
                         href={`#${reference.name}`}
-                        className="block py-1 text-[var(--color-muted-foreground)] transition hover:text-cyan-300"
+                        className="block py-1 text-[var(--color-muted-foreground)] transition hover:text-link"
                       >
                         {reference.title}
                       </a>

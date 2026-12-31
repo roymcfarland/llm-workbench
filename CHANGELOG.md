@@ -529,6 +529,8 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Fixed
 
+- Body text and links in blog posts and docs are readable in the light theme. They used colors made for the dark theme, which looks the same as before. Browser tests check their contrast. (#353)
+
 - The home page no longer turns into "Something went wrong" when the browser cannot start WebGL. The hero falls back to the 2D background, with a browser regression test. (#351)
 
 - `/docs` now redirects to `/docs/getting-started` instead of sending signed-out visitors to sign-in. (#347)
