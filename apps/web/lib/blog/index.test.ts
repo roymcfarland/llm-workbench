@@ -38,6 +38,19 @@ describe("blog index helpers", () => {
     }
   });
 
+  it("renders the numbered lists in posts as lists", () => {
+    for (const slug of getPostSlugs()) {
+      expect(getPostBySlug(slug)!.html, slug).not.toMatch(/<p[^>]*>1\. /);
+    }
+    const { html } = getPostBySlug(
+      "replay-rights-the-universal-claim-to-the-ai-decision-that-affected-you",
+    )!;
+    const items = [...html.matchAll(/<ol[^>]*>(.*?)<\/ol>/g)].map(
+      ([, list]) => list!.match(/<li>/g)!.length,
+    );
+    expect(items).toEqual([3, 5]);
+  });
+
   it("computes word count and reading time", () => {
     const wc = wordCountOf("hello world this has five words");
     expect(wc).toBe(6);

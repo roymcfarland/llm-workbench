@@ -1,7 +1,7 @@
 /**
  * Microscopic markdown → HTML renderer for the landing/docs surface. Handles
  * H1–H4 headings (with slugified ids and a hover-revealed `#` anchor),
- * paragraphs, fenced code blocks, unordered lists, GFM-style pipe tables,
+ * paragraphs, fenced code blocks, bulleted and numbered lists, GFM-style pipe tables,
  * blockquotes, inline `code`, **bold**, *italic*, `[links](url)` (http(s) and
  * root-relative only; left as literal text when the URL contains code or emphasis),
  * and backslash-escaped punctuation. Anything more exotic should be authored
@@ -213,12 +213,14 @@ export function renderMarkdownWithHeadings(
       i += 1;
       continue;
     }
-    // unordered list (consecutive `- ` lines, each with its indented
+    // list (consecutive `- ` or `1. ` lines, each with its indented
     // continuation lines; nested lists are not supported)
-    if (/^- /.test(line)) {
+    const numbered = /^(\d{1,9})\. /.exec(line);
+    if (numbered || /^- /.test(line)) {
+      const marker = numbered ? /^\d{1,9}\. / : /^- /;
       const buf: string[] = [];
-      while (i < lines.length && /^- /.test(lines[i]!)) {
-        const item = [lines[i]!.replace(/^- /, "")];
+      while (i < lines.length && marker.test(lines[i]!)) {
+        const item = [lines[i]!.replace(marker, "")];
         i += 1;
         while (i < lines.length && /^\s+(?![-*+] |\d+\. )\S/.test(lines[i]!)) {
           item.push(lines[i]!.trim());
@@ -226,8 +228,11 @@ export function renderMarkdownWithHeadings(
         }
         buf.push(`<li>${inline(item.join(" "), compact)}</li>`);
       }
+      const tag = numbered ? "ol" : "ul";
+      const first = Number(numbered?.[1] ?? 1);
+      const start = first === 1 ? "" : ` start="${first}"`;
       out.push(
-        `<ul${presentationClass(compact, "my-4 ml-6 list-disc space-y-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90")}>${buf.join("")}</ul>`,
+        `<${tag}${start}${presentationClass(compact, `my-4 ml-6 ${numbered ? "list-decimal" : "list-disc"} space-y-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-100/90`)}>${buf.join("")}</${tag}>`,
       );
       continue;
     }
@@ -297,14 +302,15 @@ export function renderMarkdownWithHeadings(
       i += 1;
       continue;
     }
-    // paragraph: consume contiguous non-empty, non-special lines
+    // paragraph: consume contiguous non-empty, non-special lines. Only `1. `
+    // starts a list here, so a wrapped line like "2026. Then" stays text.
     const buf: string[] = [];
     while (
       i < lines.length &&
       lines[i]!.trim() !== "" &&
       !/^#{1,4}\s+/.test(lines[i]!) &&
       !lines[i]!.startsWith("```") &&
-      !/^- /.test(lines[i]!) &&
+      !/^(?:-|1\.) /.test(lines[i]!) &&
       !/^> ?/.test(lines[i]!) &&
       !(
         isTableRow(lines[i]!) &&
