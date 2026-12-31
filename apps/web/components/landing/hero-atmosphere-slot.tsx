@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState, type ReactNode } from "react";
 
 function HeroPlaceholder() {
   return (
@@ -24,6 +24,30 @@ const HeroAtmosphere = dynamic(
   { ssr: false, loading: HeroPlaceholder },
 );
 
+type HeroSceneBoundaryProps = {
+  children: ReactNode;
+  fallback: ReactNode;
+};
+
+/**
+ * The 3D scene throws when the browser cannot create a WebGL context. Without
+ * this boundary the error reaches `global-error.tsx` and replaces the whole page.
+ */
+class HeroSceneBoundary extends Component<
+  HeroSceneBoundaryProps,
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 type HeroAtmosphereSlotProps = {
   className?: string;
 };
@@ -41,6 +65,8 @@ export function HeroAtmosphereSlot({ className }: HeroAtmosphereSlotProps) {
   return reducedMotion ? (
     <CosmosField className={className} />
   ) : (
-    <HeroAtmosphere className={className} />
+    <HeroSceneBoundary fallback={<CosmosField className={className} />}>
+      <HeroAtmosphere className={className} />
+    </HeroSceneBoundary>
   );
 }
