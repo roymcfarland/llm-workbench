@@ -26,6 +26,32 @@ describe("renderMarkdown", () => {
     expect(html).toContain("inline code");
   });
 
+  it("keeps indented continuation lines inside their list item", () => {
+    const html = renderMarkdown(
+      [
+        "- **one** wraps",
+        "  onto `two` more",
+        "  lines",
+        "- two",
+        "",
+        "After the list.",
+      ].join("\n"),
+    );
+    expect(html.match(/<li>/g)).toHaveLength(2);
+    expect(html).toMatch(
+      /<li><strong>one<\/strong> wraps onto <code[^>]*>two<\/code> more lines<\/li><li>two<\/li><\/ul>/,
+    );
+    expect(html.match(/<p /g)).toHaveLength(1);
+    expect(html).toContain(">After the list.</p>");
+  });
+
+  it("does not pull unindented text or nested markers into a list item", () => {
+    const html = renderMarkdown(["- one", "plain text", "", "- two", "  - nested"].join("\n"));
+    expect(html).toContain("<li>one</li></ul>");
+    expect(html).toContain(">plain text</p>");
+    expect(html).toContain("<li>two</li></ul>");
+  });
+
   it("renders GFM-style pipe tables", () => {
     const html = renderMarkdown(
       [

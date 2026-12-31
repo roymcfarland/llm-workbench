@@ -115,12 +115,12 @@ export function tokenize(src: string): Tok[] {
 }
 
 const COLOR: Record<Tok["kind"], string> = {
-  kw: "text-violet-300",
-  str: "text-emerald-300",
-  com: "text-zinc-500 italic",
-  id: "text-zinc-100",
-  num: "text-amber-300",
-  punct: "text-zinc-400",
+  kw: "text-violet-700 dark:text-violet-300",
+  str: "text-emerald-800 dark:text-emerald-300",
+  com: "text-zinc-600 dark:text-zinc-500 italic",
+  id: "text-zinc-800 dark:text-zinc-100",
+  num: "text-amber-800 dark:text-amber-300",
+  punct: "text-zinc-600 dark:text-zinc-400",
   ws: "",
 };
 

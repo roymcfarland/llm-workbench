@@ -529,6 +529,10 @@ own `CHANGELOG.md`; this file records repo-level changes since 0.2.0.
 
 ### Fixed
 
+- List items that wrap onto indented lines stay in one piece in the docs and API reference, instead of breaking off into a separate paragraph. (#354)
+
+- The home page's code samples, their trace events and the demo run's notice are readable in the light theme. The dark theme looks the same as before. (#354)
+
 - Body text and links in blog posts and docs are readable in the light theme. They used colors made for the dark theme, which looks the same as before. Browser tests check their contrast. (#353)
 
 - The home page no longer turns into "Something went wrong" when the browser cannot start WebGL. The hero falls back to the 2D background, with a browser regression test. (#351)

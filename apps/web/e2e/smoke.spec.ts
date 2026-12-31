@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 
 import { API_REFERENCE_SECTIONS } from "../lib/landing/api-reference-sections";
 
@@ -366,6 +366,44 @@ test.describe("Site background", () => {
 });
 
 test.describe("Light theme text", () => {
+  test.beforeEach(async ({ context, page }) => {
+    await context.addCookies([
+      {
+        name: "__clerk_db_jwt",
+        value: "e2e-dev-browser",
+        domain: "localhost",
+        path: "/",
+        sameSite: "Lax",
+      },
+    ]);
+    await page.addInitScript(() => localStorage.setItem("theme", "light"));
+  });
+
+  /** Expects at least `min` matches, each with a text color of 4.5:1 or more on white. */
+  async function expectReadable(text: Locator, min: number) {
+    const ratios = await text.evaluateAll((nodes) => {
+      const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+      // Paint the text color over white: this resolves oklch() and alpha to sRGB.
+      const contrastOnWhite = (color: string) => {
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, 1, 1);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => {
+          const c = v / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
+      };
+      return nodes.map((node) => ({
+        ratio: contrastOnWhite(getComputedStyle(node).color),
+        text: `${node.tagName}: ${node.textContent?.trim().slice(0, 40)}`,
+      }));
+    });
+    expect(ratios.length).toBeGreaterThanOrEqual(min);
+    expect(ratios.filter(({ ratio }) => ratio < 4.5)).toEqual([]);
+  }
+
   // Reading pages render text through the blog and docs markdown, or through the
   // compact `.api-reference` styles.
   for (const path of [
@@ -374,47 +412,28 @@ test.describe("Light theme text", () => {
     "/docs/getting-started",
     `/docs/api/${API_REFERENCE_SECTIONS[0]!.slug}`,
   ]) {
-    test(`text and links are readable on ${path}`, async ({ context, page }) => {
-      await context.addCookies([
-        {
-          name: "__clerk_db_jwt",
-          value: "e2e-dev-browser",
-          domain: "localhost",
-          path: "/",
-          sameSite: "Lax",
-        },
-      ]);
-      await page.addInitScript(() => localStorage.setItem("theme", "light"));
+    test(`text and links are readable on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("html")).toHaveClass(/light/);
-
-      const { checked, faint } = await page.locator("article").first().evaluate((article) => {
-        const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
-        // Paint the text color over white: this resolves oklch() and alpha to sRGB.
-        const contrastOnWhite = (color: string) => {
-          ctx.fillStyle = "#fff";
-          ctx.fillRect(0, 0, 1, 1);
-          ctx.fillStyle = color;
-          ctx.fillRect(0, 0, 1, 1);
-          const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => {
-            const c = v / 255;
-            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-          });
-          return 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
-        };
-        const nodes = [...article.querySelectorAll("p, li, a, td, code")];
-        return {
-          checked: nodes.length,
-          faint: nodes
-            .map((node) => ({
-              ratio: contrastOnWhite(getComputedStyle(node).color),
-              text: `${node.tagName}: ${node.textContent?.trim().slice(0, 40)}`,
-            }))
-            .filter(({ ratio }) => ratio < 4.5),
-        };
-      });
-      expect(checked).toBeGreaterThan(10);
-      expect(faint).toEqual([]);
+      await expectReadable(page.locator("article").first().locator("p, li, a, td, code"), 10);
     });
   }
+
+  test("home page code samples and their trace events are readable", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/light/);
+    const samples = page.locator("figure:has(pre)");
+    await expect(samples).toHaveCount(2);
+    await expectReadable(samples.locator("figcaption span, code span"), 50);
+
+    await samples.getByRole("button").nth(3).click();
+    await expectReadable(page.locator("[aria-live] li", { hasText: "model_io" }), 1);
+  });
+
+  test("the demo run notice is readable", async ({ page }) => {
+    await page.goto("/runs/demo");
+    await expect(page.locator("html")).toHaveClass(/light/);
+    const notice = page.locator("div:has(> strong)", { hasText: "Public demo" });
+    await expectReadable(notice.locator("strong, span"), 2);
+  });
 });
